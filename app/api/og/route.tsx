@@ -3,7 +3,9 @@ import type { NextRequest } from 'next/server';
 import { getSiteHost } from '@/lib/site';
 import { portraitDataUri, sceneBlurDataUri, sceneDataUri } from './assets';
 
-export const runtime = 'edge';
+// Node, not edge: the inlined painting + portrait push the edge bundle past
+// Vercel's 1 MB limit. Node functions have no such cap.
+export const runtime = 'nodejs';
 
 const size = { width: 1200, height: 630 };
 
