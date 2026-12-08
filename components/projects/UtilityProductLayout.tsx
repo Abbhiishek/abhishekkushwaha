@@ -3,6 +3,7 @@
 import { AnimatedPage } from "@/components/AnimatedList"
 import { BackLink, ExternalLinks, ProjectChallenges } from "@/components/projects/ProjectChrome"
 import { FadeIn, FadeInView, StaggerContainer, StaggerItem } from "@/components/ui/motion"
+import { SectionHeading } from "@/components/ui/section-heading"
 import type { ProjectDetail } from "@/lib/project-details"
 import type { Project } from "@/lib/types"
 import { cn } from "@/utils/cn"
@@ -129,16 +130,10 @@ export default function UtilityProductLayout({ project, detail }: Props) {
     const highlights = utilityHighlights[project.slug]
 
     return (
-        <AnimatedPage className="w-full flex flex-col gap-16 lg:gap-20 mt-16 lg:mt-10 mb-20 px-2 lg:px-4">
-            <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-                <div className="lg:col-span-7 flex flex-col gap-6">
+        <AnimatedPage className="w-full flex flex-col items-center gap-16 lg:gap-20 mt-16 lg:mt-10 mb-20 px-2 lg:px-4 text-center">
+            <section className="w-full flex flex-col items-center gap-10">
+                <div className="mx-auto max-w-3xl flex flex-col items-center gap-6">
                     <BackLink />
-
-                    <FadeIn delay={0.14}>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500">
-                            {highlights?.eyebrow ?? "Utility product"}
-                        </span>
-                    </FadeIn>
 
                     <FadeIn delay={0.2}>
                         <h1
@@ -152,35 +147,33 @@ export default function UtilityProductLayout({ project, detail }: Props) {
                     </FadeIn>
 
                     <FadeIn delay={0.28}>
-                        <p className="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 max-w-3xl leading-relaxed">
+                        <p className="mx-auto text-lg sm:text-xl text-zinc-700 dark:text-zinc-300 max-w-3xl leading-relaxed">
                             {project.tagline}
                         </p>
                     </FadeIn>
 
                     <FadeIn delay={0.34}>
-                        <p className="text-base text-zinc-600 dark:text-zinc-400 max-w-3xl leading-relaxed">
+                        <p className="mx-auto text-base text-zinc-700 dark:text-zinc-300 max-w-3xl leading-relaxed">
                             {project.description}
                         </p>
                     </FadeIn>
 
                     <FadeIn delay={0.4}>
-                        <div className="flex flex-wrap items-center gap-3">
-                            <ExternalLinks project={project} />
-                        </div>
+                        <ExternalLinks project={project} />
                     </FadeIn>
                 </div>
 
-                <FadeIn delay={0.3} className="lg:col-span-5">
-                    <div className="grid grid-cols-3 gap-3">
+                <FadeIn delay={0.3} className="w-full">
+                    <div className="mx-auto max-w-xl grid grid-cols-3 gap-3 justify-items-center">
                         {(highlights?.metrics ?? []).map((metric) => (
                             <div
                                 key={metric.label}
-                                className="rounded-xl ring-1 ring-zinc-200 dark:ring-zinc-800 p-4 bg-zinc-50/70 dark:bg-zinc-950/60"
+                                className="w-full flex flex-col items-center text-center rounded-xl ring-1 ring-zinc-900/10 dark:ring-white/10 p-4"
                             >
-                                <div className="font-mono text-lg sm:text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+                                <div className="text-lg sm:text-xl font-semibold text-zinc-900 dark:text-zinc-100">
                                     {metric.value}
                                 </div>
-                                <div className="mt-1 text-[11px] uppercase tracking-[0.14em] text-zinc-500">
+                                <div className="mt-1 text-xs text-zinc-600 dark:text-zinc-400 first-letter:uppercase">
                                     {metric.label}
                                 </div>
                             </div>
@@ -189,32 +182,28 @@ export default function UtilityProductLayout({ project, detail }: Props) {
                 </FadeIn>
             </section>
 
-            <FadeInView>
+            <FadeInView className="w-full">
                 <div className="relative w-full rounded-2xl overflow-hidden ring-1 ring-zinc-200 dark:ring-zinc-800 bg-zinc-100 dark:bg-zinc-900 aspect-[3/2] sm:aspect-[16/9]">
                     <Image src={project.image} alt={`${project.title} product screenshot`} fill className="object-cover" priority />
                 </div>
             </FadeInView>
 
-            <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start" aria-label="Product highlights">
-                <div className="lg:col-span-5 flex flex-col gap-4">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500">
-                        01 - Product shape
-                    </span>
-                    <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
-                        {detail.vision}
-                    </p>
-                </div>
+            <section className="w-full flex flex-col items-center gap-8" aria-label="Product highlights">
+                <SectionHeading title="How it's used" />
+                <p className="mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
+                    {detail.vision}
+                </p>
 
-                <StaggerContainer className="lg:col-span-7 grid grid-cols-1 md:grid-cols-3 gap-4 self-start">
+                <StaggerContainer className="mx-auto w-full max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-4 justify-items-center">
                     {(highlights?.features ?? []).map((feature) => (
-                        <StaggerItem key={feature.title}>
-                            <article className="flex min-h-[15rem] flex-col gap-4 rounded-xl ring-1 ring-zinc-200 dark:ring-zinc-800 p-5 bg-white/50 dark:bg-zinc-950/40">
+                        <StaggerItem key={feature.title} className="w-full">
+                            <article className="flex h-full flex-col items-center gap-4 text-center rounded-xl ring-1 ring-zinc-900/10 dark:ring-white/10 p-5">
                                 <div className="grid h-10 w-10 place-items-center rounded-lg bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900">
                                     {feature.icon}
                                 </div>
-                                <div className="flex flex-col gap-2">
+                                <div className="flex flex-col items-center gap-2">
                                     <h2 className="font-semibold text-zinc-900 dark:text-zinc-100">{feature.title}</h2>
-                                    <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                                    <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
                                         {feature.body}
                                     </p>
                                 </div>
@@ -224,15 +213,12 @@ export default function UtilityProductLayout({ project, detail }: Props) {
                 </StaggerContainer>
             </section>
 
-            <section className="flex flex-col gap-8" aria-label="Goals">
-                <SectionRule index="02" label="Build goals" />
-                <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <section className="w-full flex flex-col items-center gap-8" aria-label="Goals">
+                <SectionHeading title="Goals" />
+                <StaggerContainer className="mx-auto w-full max-w-4xl grid grid-cols-1 sm:grid-cols-2 gap-4 justify-items-center">
                     {detail.goals.map((goal, i) => (
-                        <StaggerItem key={i}>
-                            <div className="flex h-full gap-4 rounded-xl ring-1 ring-zinc-200 dark:ring-zinc-800 p-5">
-                                <span className="font-mono text-[11px] tracking-[0.18em] text-zinc-400 dark:text-zinc-600 shrink-0">
-                                    G{String(i + 1).padStart(2, "0")}
-                                </span>
+                        <StaggerItem key={i} className="w-full">
+                            <div className="flex h-full items-center justify-center text-center rounded-xl ring-1 ring-zinc-900/10 dark:ring-white/10 p-5">
                                 <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">{goal}</p>
                             </div>
                         </StaggerItem>
@@ -240,59 +226,41 @@ export default function UtilityProductLayout({ project, detail }: Props) {
                 </StaggerContainer>
             </section>
 
-            <FadeInView>
+            <FadeInView className="w-full">
                 <ProjectChallenges detail={detail} title="Product and engineering decisions" />
             </FadeInView>
 
-            <section className="flex flex-col gap-8" aria-label="Build notes">
-                <SectionRule index="04" label="Build notes" />
-                <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <section className="w-full flex flex-col items-center gap-8" aria-label="Build notes">
+                <SectionHeading title="Build notes" />
+                <StaggerContainer className="mx-auto w-full max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-4 justify-items-center">
                     {detail.vlog.map((v) => (
-                        <StaggerItem key={v.title}>
-                            <article className="flex h-full flex-col gap-3 rounded-xl ring-1 ring-zinc-200 dark:ring-zinc-800 p-5 bg-zinc-50/60 dark:bg-zinc-950/50">
-                                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
-                                    {v.date}
-                                </span>
+                        <StaggerItem key={v.title} className="w-full">
+                            <article className="flex h-full flex-col items-center gap-3 text-center rounded-xl ring-1 ring-zinc-900/10 dark:ring-white/10 p-5">
+                                <span className="text-xs text-zinc-600 dark:text-zinc-400">{v.date}</span>
                                 <h3 className="font-semibold text-zinc-900 dark:text-zinc-100">{v.title}</h3>
-                                <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{v.body}</p>
+                                <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">{v.body}</p>
                             </article>
                         </StaggerItem>
                     ))}
                 </StaggerContainer>
             </section>
 
-            <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 rounded-2xl ring-1 ring-zinc-200 dark:ring-zinc-800 p-6 sm:p-8 bg-zinc-50/60 dark:bg-zinc-950/60" aria-label="Lessons">
-                <div className="lg:col-span-3">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500">
-                        05 - Lessons
-                    </span>
-                </div>
-                <ul className="lg:col-span-9 grid grid-cols-1 md:grid-cols-3 gap-5">
+            <section className="w-full flex flex-col items-center gap-8" aria-label="Lessons">
+                <SectionHeading title="What I learned" />
+                <ul className="mx-auto max-w-5xl list-none grid grid-cols-1 md:grid-cols-3 gap-6 justify-items-center">
                     {detail.learnings.map((learning, i) => (
                         <li
                             key={i}
                             className={cn(
-                                "text-base sm:text-lg leading-snug text-zinc-900 dark:text-zinc-100",
+                                "text-center text-base sm:text-lg leading-snug text-zinc-900 dark:text-zinc-100",
                                 adlam_display.className
                             )}
                         >
-                            <span className="font-mono text-[10px] text-zinc-500 mr-2">L{i + 1}</span>
                             {learning}
                         </li>
                     ))}
                 </ul>
             </section>
         </AnimatedPage>
-    )
-}
-
-function SectionRule({ index, label }: { index: string; label: string }) {
-    return (
-        <div className="flex items-center gap-3">
-            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500">
-                {index} - {label}
-            </span>
-            <span className="flex-1 h-px bg-zinc-200 dark:bg-zinc-800" />
-        </div>
     )
 }

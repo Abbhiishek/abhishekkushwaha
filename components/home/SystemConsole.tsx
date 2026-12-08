@@ -48,7 +48,7 @@ export default function SystemConsole() {
         <FadeIn delay={0.3} y={12}>
             <div
                 className={cn(
-                    "relative overflow-hidden rounded-xl ring-1 ring-zinc-200 dark:ring-zinc-800",
+                    "relative overflow-hidden rounded-xl ring-1 ring-zinc-900/10 dark:ring-white/10",
                     "bg-white/70 dark:bg-zinc-950/60 backdrop-blur"
                 )}
                 aria-label="Systems Abhishek builds"
@@ -57,18 +57,18 @@ export default function SystemConsole() {
                 <div className="absolute inset-0 pointer-events-none" style={gridStyle} aria-hidden />
 
                 {/* Header */}
-                <div className="relative flex items-center justify-between px-4 py-3 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/60">
+                <div className="relative flex items-center justify-between px-4 py-3 border-b border-zinc-900/10 dark:border-white/10 bg-zinc-50/70 dark:bg-zinc-900/60">
                     <div className="flex items-center gap-3">
                         <div className="flex gap-1.5">
                             <span className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
                             <span className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
                             <span className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
                         </div>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-500">
+                        <span className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
                             ~/abhishek · systems
                         </span>
                     </div>
-                    <span className="font-mono text-[10px] tracking-[0.18em] text-zinc-500">
+                    <span className="font-mono text-xs tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
                         {rows.length} / {rows.length} online
                     </span>
                 </div>
@@ -98,11 +98,11 @@ export default function SystemConsole() {
                                 <span className="font-mono text-[12px] sm:text-[13px] text-zinc-800 dark:text-zinc-200 truncate">
                                     {row.label}
                                 </span>
-                                <span className="hidden sm:inline-block text-[12px] text-zinc-500 dark:text-zinc-500 truncate">
+                                <span className="hidden sm:inline-block text-[12px] text-zinc-500 dark:text-zinc-400 truncate">
                                     {row.detail}
                                 </span>
                             </div>
-                            <span className="font-mono text-[10px] tracking-[0.18em] text-zinc-400 dark:text-zinc-500 shrink-0">
+                            <span className="font-mono text-xs tracking-[0.18em] text-zinc-500 dark:text-zinc-400 shrink-0">
                                 {statusLabel[row.status]}
                             </span>
                         </motion.div>
@@ -110,7 +110,7 @@ export default function SystemConsole() {
                 </div>
 
                 {/* Footer */}
-                <div className="relative flex items-center justify-between gap-3 px-4 py-2.5 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/60 font-mono text-[10px] tracking-[0.18em] text-zinc-500">
+                <div className="relative flex items-center justify-between gap-3 px-4 py-2.5 border-t border-zinc-900/10 dark:border-white/10 bg-zinc-50/70 dark:bg-zinc-900/60 font-mono text-xs tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
                     <span>stack snapshot · v2026.05</span>
                     <SignalPath />
                 </div>

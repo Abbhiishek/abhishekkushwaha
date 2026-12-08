@@ -4,11 +4,10 @@ import {
   StaggerContainer,
   StaggerItem,
 } from '@/components/ui/motion';
+import { SectionHeading } from '@/components/ui/section-heading';
 import { getAllBlogPosts } from '@/lib/blogs';
 import { pageSocialMetadata } from '@/lib/og-metadata';
 import type { BlogPost } from '@/lib/types';
-import { cn } from '@/utils/cn';
-import { adlam_display } from '@/utils/font';
 import { ArrowUpRight, Calendar, Clock } from 'lucide-react';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -35,39 +34,20 @@ export default function Blogs() {
   );
 
   return (
-    <AnimatedPage className="w-full min-h-screen h-full p-4 lg:p-8 flex flex-col items-center relative">
-      <section className="flex flex-col w-full mt-16 lg:mt-0 gap-16 lg:gap-20 mb-20">
-        <header className="flex flex-col gap-4 max-w-3xl">
-          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500">
-            Writing
-          </span>
-          <h1
-            className={cn(
-              'text-zinc-900 dark:text-zinc-100 leading-none text-5xl lg:text-6xl tracking-tight',
-              adlam_display.className
-            )}
-          >
-            Blog
-          </h1>
-          <p className="text-zinc-700 dark:text-zinc-400 leading-relaxed">
-            Focused essays on the engineering work behind AI products: real-time
-            systems, LLM evaluation, hybrid search, recommendations, ranking
-            loops, and the infrastructure that keeps everything safe to scale.
-          </p>
-        </header>
+    <AnimatedPage className="w-full min-h-screen h-full p-4 lg:p-8 flex flex-col items-center text-center relative">
+      <section className="flex flex-col items-center w-full mt-16 lg:mt-0 gap-16 lg:gap-20 mb-20">
+        <SectionHeading
+          as="h1"
+          title="Blog"
+          intro="Focused essays on the engineering work behind AI products: real-time systems, LLM evaluation, hybrid search, recommendations, ranking loops, and the infrastructure that keeps everything safe to scale."
+        />
 
         {featured.length > 0 && (
-          <FadeInView>
-            <section className="flex flex-col gap-8">
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-brand-pink dark:text-brand-peach">
-                  01 / Core essays
-                </span>
-                <span className="flex-1 h-px bg-zinc-200 dark:bg-zinc-800" />
-              </div>
-              <StaggerContainer className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5">
+          <FadeInView className="w-full">
+            <section className="flex flex-col items-center w-full">
+              <StaggerContainer className="grid w-full max-w-5xl mx-auto grid-cols-1 lg:grid-cols-2 justify-items-center gap-4 lg:gap-5">
                 {featured.map((post) => (
-                  <StaggerItem key={post.slug}>
+                  <StaggerItem key={post.slug} className="w-full">
                     <FeaturedPostCard post={post} />
                   </StaggerItem>
                 ))}
@@ -76,19 +56,16 @@ export default function Blogs() {
           </FadeInView>
         )}
 
-        {years.map((year, gi) => (
-          <FadeInView key={year}>
-            <section className="flex flex-col gap-6">
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-500">
-                  {String(gi + 2).padStart(2, '0')} / {year}
-                </span>
-                <span className="flex-1 h-px bg-zinc-200 dark:bg-zinc-800" />
-              </div>
-              <StaggerContainer className="flex flex-col border-t border-zinc-200 dark:border-zinc-800">
-                {archiveByYear[year].map((post, i) => (
-                  <StaggerItem key={post.slug}>
-                    <ArchivePostRow post={post} index={i} />
+        {years.map((year) => (
+          <FadeInView key={year} className="w-full">
+            <section className="flex flex-col items-center gap-6 w-full">
+              <h2 className="text-sm font-semibold text-zinc-700 dark:text-zinc-300">
+                {year}
+              </h2>
+              <StaggerContainer className="flex flex-col items-center w-full max-w-3xl mx-auto border-t border-zinc-900/10 dark:border-white/10">
+                {archiveByYear[year].map((post) => (
+                  <StaggerItem key={post.slug} className="w-full">
+                    <ArchivePostRow post={post} />
                   </StaggerItem>
                 ))}
               </StaggerContainer>
@@ -105,13 +82,9 @@ function FeaturedPostCard({ post }: { post: BlogPost }) {
     <Link
       href={`/blog/${post.slug}`}
       data-cuelume-hover="chime"
-      className="group relative flex flex-col gap-4 p-6 rounded-xl ring-1 ring-zinc-200 dark:ring-zinc-800 bg-white dark:bg-zinc-950/40 hover:ring-brand-pink/40 dark:hover:ring-brand-peach/40 transition-colors h-full overflow-hidden"
+      className="group relative flex flex-col items-center text-center gap-4 p-6 rounded-xl ring-1 ring-zinc-900/10 dark:ring-white/10 hover:ring-brand-ember/40 dark:hover:ring-brand-peach/40 transition-colors h-full overflow-hidden"
     >
-      <span
-        aria-hidden
-        className="absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-brand-pink/0 via-brand-pink/70 to-brand-pink/0 dark:from-brand-peach/0 dark:via-brand-peach/70 dark:to-brand-peach/0"
-      />
-      <header className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-500">
+      <header className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-zinc-600 dark:text-zinc-400">
         <span className="inline-flex items-center gap-1.5">
           <Calendar size={12} />
           {formatDate(post.date)}
@@ -121,13 +94,13 @@ function FeaturedPostCard({ post }: { post: BlogPost }) {
           {post.readingTime}m
         </span>
       </header>
-      <h2 className="text-xl sm:text-2xl font-semibold text-zinc-900 dark:text-zinc-100 leading-tight tracking-tight group-hover:text-brand-pink dark:group-hover:text-brand-peach transition-colors">
+      <h2 className="text-xl sm:text-2xl font-semibold text-zinc-900 dark:text-zinc-100 leading-tight tracking-tight group-hover:text-brand-ember dark:group-hover:text-brand-peach transition-colors">
         {post.title}
       </h2>
-      <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+      <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed line-clamp-3">
         {post.description}
       </p>
-      <span className="mt-auto inline-flex items-center gap-1 font-mono text-[11px] tracking-[0.18em] text-brand-pink dark:text-brand-peach group-hover:translate-x-0.5 transition-transform">
+      <span className="mt-auto inline-flex items-center justify-center gap-1 text-sm text-brand-ember dark:text-brand-peach group-hover:translate-x-0.5 transition-transform">
         Read
         <ArrowUpRight size={12} />
       </span>
@@ -135,29 +108,24 @@ function FeaturedPostCard({ post }: { post: BlogPost }) {
   );
 }
 
-function ArchivePostRow({ post, index }: { post: BlogPost; index: number }) {
+function ArchivePostRow({ post }: { post: BlogPost }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
       data-cuelume-hover="whisper"
-      className="group grid grid-cols-[3rem_1fr_4rem] items-center gap-3 sm:gap-6 py-5 border-b border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition-colors -mx-2 px-2 rounded"
+      className="group flex flex-col items-center text-center gap-1.5 py-5 px-2 border-b border-zinc-900/10 dark:border-white/10 transition-colors"
     >
-      <span className="font-mono text-[10px] tracking-[0.2em] text-zinc-400 dark:text-zinc-600 group-hover:text-brand-pink dark:group-hover:text-brand-peach transition-colors">
-        {String(index + 1).padStart(2, '0')}
-      </span>
-      <div className="flex flex-col gap-1 min-w-0">
-        <h3 className="font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-brand-pink dark:group-hover:text-brand-peach transition-colors truncate">
-          {post.title}
-        </h3>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400 line-clamp-1">
-          {post.description}
-        </p>
-      </div>
-      <div className="flex items-center justify-end gap-2 font-mono text-[11px] text-zinc-500 dark:text-zinc-500">
+      <h3 className="font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-brand-ember dark:group-hover:text-brand-peach transition-colors">
+        {post.title}
+      </h3>
+      <p className="text-sm text-zinc-700 dark:text-zinc-300 line-clamp-2">
+        {post.description}
+      </p>
+      <div className="flex items-center justify-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400">
         <span>{post.readingTime}m</span>
         <ArrowUpRight
           size={14}
-          className="text-zinc-400 dark:text-zinc-600 group-hover:text-brand-pink dark:group-hover:text-brand-peach group-hover:translate-x-0.5 transition-all"
+          className="text-zinc-600 dark:text-zinc-400 group-hover:text-brand-ember dark:group-hover:text-brand-peach group-hover:translate-x-0.5 transition-all"
         />
       </div>
     </Link>

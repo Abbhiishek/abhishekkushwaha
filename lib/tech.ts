@@ -168,7 +168,7 @@ export const tools: TechSection[] = [
     {
         id: "llm-infra",
         title: "LLM infrastructure",
-        blurb: "What ships into HyrecruitAI's voice and evaluation surfaces.",
+        blurb: "What I use for voice and evaluation work.",
         items: [
             {
                 name: "Azure",

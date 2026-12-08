@@ -2,8 +2,8 @@ import { AnimatedPage } from "@/components/AnimatedList"
 import { FadeInView, StaggerContainer, StaggerItem } from "@/components/ui/motion"
 import { pageSocialMetadata } from "@/lib/og-metadata"
 import { profileImagePath } from "@/lib/site"
+import { SectionHeading } from "@/components/ui/section-heading"
 import { cn } from "@/utils/cn"
-import { adlam_display } from "@/utils/font"
 import { ArrowUpRight, Mail } from "lucide-react"
 import { Metadata } from "next"
 import Image from "next/image"
@@ -21,12 +21,6 @@ export const metadata: Metadata = {
 }
 
 const today = [
-    {
-        label: "Leading engineering at",
-        value: "HyrecruitAI",
-        note: "An AI interviewer running thousands of real conversations a week.",
-        href: "https://hyrecruitai.com",
-    },
     {
         label: "Shipping into",
         value: "Voice + LLM evals",
@@ -78,39 +72,26 @@ const photos = [
 
 export default function About() {
     return (
-        <AnimatedPage className="w-full min-h-screen h-full p-4 lg:p-8 flex flex-col items-center relative">
-            <section className="flex flex-col w-full mt-16 lg:mt-0 gap-16 lg:gap-20 mb-20">
+        <AnimatedPage className="w-full min-h-screen h-full p-4 lg:p-8 flex flex-col items-center text-center relative">
+            <section className="flex flex-col items-center text-center w-full mt-16 lg:mt-0 gap-16 lg:gap-20 mb-20">
                 {/* Hero band */}
-                <header className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-                    <div className="lg:col-span-7 flex flex-col gap-5">
+                <header className="flex flex-col items-center text-center gap-10 w-full">
+                    <div className="mx-auto max-w-2xl flex flex-col items-center text-center gap-5">
                         <FadeInView>
-                            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500">
-                                About
-                            </span>
+                            <SectionHeading
+                                as="h1"
+                                title="Abhishek Kushwaha"
+                                intro="AI product engineer. I build voice agents, LLM evaluation pipelines, real-time video, semantic caches, and the multi-tenant SaaS infrastructure that makes them run."
+                            />
                         </FadeInView>
                         <FadeInView>
-                            <h1
-                                className={cn(
-                                    "text-zinc-900 dark:text-white text-5xl sm:text-6xl leading-none tracking-tight",
-                                    adlam_display.className
-                                )}
-                            >
-                                Abhishek Kushwaha
-                            </h1>
-                        </FadeInView>
-                        <FadeInView>
-                            <p className="text-lg sm:text-xl text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                                AI product engineer. I build voice agents, LLM evaluation pipelines, real-time video, semantic caches, and the multi-tenant SaaS infrastructure that makes them run.
-                            </p>
-                        </FadeInView>
-                        <FadeInView>
-                            <p className="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                            <p className="mx-auto max-w-2xl text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
                                 I work at the interface where the model, the product, and the infrastructure all decide outcomes together. Latency budgets in the morning, rubric design at noon, billing edge cases in the afternoon. That&apos;s the part I enjoy most.
                             </p>
                         </FadeInView>
                     </div>
-                    <FadeInView className="lg:col-span-5">
-                        <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden ring-1 ring-zinc-200 dark:ring-zinc-800 bg-zinc-100 dark:bg-zinc-900">
+                    <FadeInView className="mx-auto w-full max-w-sm">
+                        <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden ring-1 ring-zinc-900/10 dark:ring-white/10 bg-zinc-100 dark:bg-zinc-900">
                             <Image
                                 src={profileImagePath}
                                 alt="Abhishek Kushwaha"
@@ -118,7 +99,7 @@ export default function About() {
                                 className="object-cover"
                                 priority
                             />
-                            <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-white/85">
+                            <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-white/85">
                                 <span>Kolkata, IN</span>
                                 <span className="inline-flex items-center gap-1.5">
                                     <span className="h-1.5 w-1.5 rounded-full bg-brand-peach" />
@@ -130,12 +111,12 @@ export default function About() {
                 </header>
 
                 {/* Today band */}
-                <Band index="01" label="Today">
-                    <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <Band title="Right now">
+                    <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-3xl mx-auto justify-items-center">
                         {today.map((t, i) => (
-                            <StaggerItem key={i}>
-                                <article className="flex flex-col gap-2 p-5 rounded-xl ring-1 ring-zinc-200 dark:ring-zinc-800 h-full">
-                                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+                            <StaggerItem key={i} className="w-full">
+                                <article className="flex flex-col items-center text-center gap-2 p-5 rounded-xl ring-1 ring-zinc-900/10 dark:ring-white/10 h-full">
+                                    <span className="text-xs text-zinc-600 dark:text-zinc-400">
                                         {t.label}
                                     </span>
                                     {t.href ? (
@@ -143,7 +124,7 @@ export default function About() {
                                             href={t.href}
                                             target={t.href.startsWith("http") ? "_blank" : undefined}
                                             rel={t.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                                            className="inline-flex items-center gap-1 text-xl font-semibold text-zinc-900 dark:text-zinc-100 hover:text-brand-pink dark:hover:text-brand-peach transition-colors w-fit"
+                                            className="inline-flex items-center gap-1 text-xl font-semibold text-zinc-900 dark:text-zinc-100 hover:text-brand-ember dark:hover:text-brand-peach transition-colors w-fit"
                                         >
                                             {t.value}
                                             <ArrowUpRight size={14} />
@@ -153,7 +134,7 @@ export default function About() {
                                             {t.value}
                                         </span>
                                     )}
-                                    <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                    <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
                                         {t.note}
                                     </p>
                                 </article>
@@ -163,9 +144,9 @@ export default function About() {
                 </Band>
 
                 {/* Long-form intro */}
-                <Band index="02" label="The longer version">
-                    <FadeInView className="max-w-3xl">
-                        <div className="flex flex-col gap-5 text-base sm:text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                <Band title="The longer version">
+                    <FadeInView className="mx-auto max-w-2xl">
+                        <div className="flex flex-col items-center text-center gap-5 text-base sm:text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed">
                             <p>
                                 I started building software with Discord bots and Python tutorials, then found my way into web apps because I liked the idea of code that talks back to people. I wrote my first real program in class 10. I&apos;ve been chasing the same feeling since.
                             </p>
@@ -180,20 +161,20 @@ export default function About() {
                 </Band>
 
                 {/* Community */}
-                <Band index="03" label="Community track">
-                    <p className="text-zinc-600 dark:text-zinc-400 max-w-3xl mb-4 leading-relaxed">
+                <Band title="Community">
+                    <p className="mx-auto max-w-2xl text-zinc-700 dark:text-zinc-300 mb-4 leading-relaxed">
                         Before AI products, I ran developer communities and wrote tutorials. That work taught me how to document like I&apos;m teaching the next person — because at some point I will be.
                     </p>
-                    <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full justify-items-center">
                         {community.map((c) => (
-                            <StaggerItem key={c.role}>
-                                <article className="flex flex-col gap-2 p-5 rounded-xl ring-1 ring-zinc-200 dark:ring-zinc-800 h-full">
-                                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+                            <StaggerItem key={c.role} className="w-full">
+                                <article className="flex flex-col items-center text-center gap-2 p-5 rounded-xl ring-1 ring-zinc-900/10 dark:ring-white/10 h-full">
+                                    <span className="text-xs text-zinc-600 dark:text-zinc-400">
                                         {c.period}
                                     </span>
                                     <h3 className="font-semibold text-zinc-900 dark:text-zinc-100">{c.role}</h3>
-                                    <p className="text-sm text-zinc-500 dark:text-zinc-500">{c.org}</p>
-                                    <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mt-1">
+                                    <p className="text-sm text-zinc-600 dark:text-zinc-400">{c.org}</p>
+                                    <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed mt-1">
                                         {c.impact}
                                     </p>
                                 </article>
@@ -203,13 +184,13 @@ export default function About() {
                 </Band>
 
                 {/* Frames band */}
-                <Band index="04" label="Frames from the journey">
-                    <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+                <Band title="Moments">
+                    <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 w-full justify-items-center">
                         {photos.map((p, i) => (
-                            <StaggerItem key={p.src} className={p.className}>
+                            <StaggerItem key={p.src} className={cn("w-full", p.className)}>
                                 <figure
                                     className={cn(
-                                        "group relative overflow-hidden rounded-xl ring-1 ring-zinc-200 dark:ring-zinc-800 bg-zinc-100 dark:bg-zinc-900",
+                                        "group relative overflow-hidden rounded-xl ring-1 ring-zinc-900/10 dark:ring-white/10 bg-zinc-100 dark:bg-zinc-900",
                                         i === 0 ? "aspect-[4/3] md:aspect-auto md:h-full md:min-h-[24rem]" : "aspect-[4/3]"
                                     )}
                                 >
@@ -219,7 +200,7 @@ export default function About() {
                                         fill
                                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                                     />
-                                    <figcaption className="absolute bottom-2 left-2 right-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/85 px-2 py-1 rounded bg-black/35 backdrop-blur-sm">
+                                    <figcaption className="absolute bottom-2 left-2 right-2 text-center text-xs text-white/85 px-2 py-1 rounded bg-black/35">
                                         {p.caption}
                                     </figcaption>
                                 </figure>
@@ -229,12 +210,12 @@ export default function About() {
                 </Band>
 
                 {/* Off-editor */}
-                <Band index="05" label="Off the editor">
-                    <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <Band title="Off the editor">
+                    <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 w-full justify-items-center">
                         {offEditor.map((o) => (
-                            <StaggerItem key={o.label}>
-                                <article className="flex flex-col gap-1.5 p-5 rounded-xl ring-1 ring-zinc-200 dark:ring-zinc-800 h-full">
-                                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+                            <StaggerItem key={o.label} className="w-full">
+                                <article className="flex flex-col items-center text-center gap-1.5 p-5 rounded-xl ring-1 ring-zinc-900/10 dark:ring-white/10 h-full">
+                                    <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
                                         {o.label}
                                     </span>
                                     <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
@@ -247,40 +228,24 @@ export default function About() {
                 </Band>
 
                 {/* Contact band */}
-                <FadeInView>
-                    <section className="relative overflow-hidden rounded-2xl ring-1 ring-zinc-200 dark:ring-zinc-800 p-8 sm:p-10 bg-zinc-50/60 dark:bg-zinc-950/60">
-                        <span className="absolute top-3 left-3 w-3 h-3 border-t border-l border-zinc-400 dark:border-zinc-600" />
-                        <span className="absolute top-3 right-3 w-3 h-3 border-t border-r border-zinc-400 dark:border-zinc-600" />
-                        <span className="absolute bottom-3 left-3 w-3 h-3 border-b border-l border-zinc-400 dark:border-zinc-600" />
-                        <span className="absolute bottom-3 right-3 w-3 h-3 border-b border-r border-zinc-400 dark:border-zinc-600" />
-                        <div className="flex flex-col gap-4">
-                            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500">
-                                06 · Contact
-                            </span>
-                            <h2
-                                className={cn(
-                                    "text-2xl sm:text-3xl text-zinc-900 dark:text-white tracking-tight max-w-2xl",
-                                    adlam_display.className
-                                )}
+                <FadeInView className="w-full">
+                    <section className="flex flex-col items-center text-center gap-4 w-full">
+                        <SectionHeading title="Open to senior AI / product engineering conversations and collaborations." />
+                        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                            <a
+                                href="mailto:abhishekkushwaha1479@gmail.com"
+                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-sm font-medium hover:bg-zinc-700 dark:hover:bg-white transition-colors"
                             >
-                                Open to senior AI / product engineering conversations and collaborations.
-                            </h2>
-                            <div className="flex flex-wrap items-center gap-3 pt-2">
-                                <a
-                                    href="mailto:abhishekkushwaha1479@gmail.com"
-                                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-sm font-medium hover:bg-zinc-700 dark:hover:bg-white transition-colors"
-                                >
-                                    <Mail size={15} />
-                                    Email
-                                </a>
-                                <Link
-                                    href="/links"
-                                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md ring-1 ring-zinc-300 dark:ring-zinc-700 text-zinc-700 dark:text-zinc-300 text-sm font-medium hover:ring-zinc-900 dark:hover:ring-zinc-100 transition-colors"
-                                >
-                                    All channels
-                                    <ArrowUpRight size={14} />
-                                </Link>
-                            </div>
+                                <Mail size={15} />
+                                Email
+                            </a>
+                            <Link
+                                href="/links"
+                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md ring-1 ring-zinc-900/10 dark:ring-white/10 text-zinc-700 dark:text-zinc-300 text-sm font-medium hover:ring-zinc-900 dark:hover:ring-zinc-100 transition-colors"
+                            >
+                                All channels
+                                <ArrowUpRight size={14} />
+                            </Link>
                         </div>
                     </section>
                 </FadeInView>
@@ -289,24 +254,11 @@ export default function About() {
     )
 }
 
-function Band({
-    index,
-    label,
-    children,
-}: {
-    index: string
-    label: string
-    children: React.ReactNode
-}) {
+function Band({ title, children }: { title: string; children: React.ReactNode }) {
     return (
-        <FadeInView>
-            <section className="flex flex-col gap-6">
-                <div className="flex items-center gap-3">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500">
-                        {index} · {label}
-                    </span>
-                    <span className="flex-1 h-px bg-zinc-200 dark:bg-zinc-800" />
-                </div>
+        <FadeInView className="w-full">
+            <section className="flex flex-col items-center text-center gap-6 w-full">
+                <SectionHeading title={title} />
                 {children}
             </section>
         </FadeInView>

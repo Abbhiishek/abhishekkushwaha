@@ -1,10 +1,16 @@
 @import url(https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,301,300,400&display=swap);
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Acme&family=ADLaM+Display&family=Aclonica&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Acme&family=ADLaM+Display&family=Aclonica&family=Caveat:wght@600&display=swap');
 
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Text selection uses the hero highlight: a pale meadow green with deep-green ink. */
+::selection {
+    background-color: #eef5e6;
+    color: #2e4a2f;
+}
 
 
 #__next {

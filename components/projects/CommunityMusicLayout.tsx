@@ -17,8 +17,8 @@ interface Props {
 
 export default function CommunityMusicLayout({ project, detail }: Props) {
     return (
-        <AnimatedPage className="w-full flex flex-col gap-20 lg:gap-24 mt-16 lg:mt-10 mb-24 px-2 lg:px-4">
-            <section className="flex flex-col gap-8 max-w-4xl">
+        <AnimatedPage className="w-full flex flex-col items-center gap-20 lg:gap-24 mt-16 lg:mt-10 mb-24 px-2 lg:px-4 text-center">
+            <section className="mx-auto flex flex-col items-center gap-8 max-w-4xl">
                 <BackLink />
                 <FadeIn delay={0.16}>
                     <h1
@@ -38,13 +38,13 @@ export default function CommunityMusicLayout({ project, detail }: Props) {
                 </FadeIn>
 
                 <FadeIn delay={0.4}>
-                    <div className="flex flex-wrap gap-4 items-center">
+                    <div className="flex flex-wrap gap-4 items-center justify-center">
                         <ExternalLinks project={project} />
                     </div>
                 </FadeIn>
             </section>
 
-            <FadeInView>
+            <FadeInView className="w-full">
                 <figure className="flex flex-col gap-3">
                     <div className="relative w-full h-64 sm:h-96 rounded-2xl overflow-hidden ring-1 ring-zinc-200 dark:ring-zinc-800 bg-zinc-100 dark:bg-zinc-900">
                         <Image src={project.image} alt={project.title} fill className="object-cover" priority />
@@ -52,123 +52,94 @@ export default function CommunityMusicLayout({ project, detail }: Props) {
                 </figure>
             </FadeInView>
 
-            <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-                <aside className="lg:col-span-3 lg:sticky lg:top-10 self-start flex flex-col gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
-                    <span className="text-zinc-900 dark:text-zinc-100">Chapters</span>
-                    {["The hypothesis", "Goals", "What broke", "Notes", "Lessons"].map((c, i) => (
-                        <span key={c}>
-                            {String(i + 1).padStart(2, "0")} / {c}
-                        </span>
-                    ))}
-                </aside>
-
-                <div className="lg:col-span-9 flex flex-col gap-20">
-                    <Chapter index="01" title="The hypothesis">
-                        <p className="text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">{detail.vision}</p>
-                        <FadeInView>
-                            <blockquote className="flex gap-4 mt-6 pl-6 border-l-2 border-brand-pink dark:border-brand-peach">
-                                <Quote size={18} className="text-brand-pink dark:text-brand-peach shrink-0 mt-1" />
-                                <p
-                                    className={cn(
-                                        "text-xl sm:text-2xl leading-snug text-zinc-900 dark:text-zinc-100 italic",
-                                        adlam_display.className
-                                    )}
-                                >
-                                    A community project is only real when people can post, discuss, and collaborate.
-                                </p>
-                            </blockquote>
-                        </FadeInView>
-                    </Chapter>
-
-                    <Chapter index="02" title="Goals">
-                        <StaggerContainer className="flex flex-col gap-4">
-                            {detail.goals.map((g, i) => (
-                                <StaggerItem key={i}>
-                                    <div className="flex gap-4">
-                                        <span className="font-mono text-[11px] tracking-[0.18em] text-zinc-400 dark:text-zinc-600 shrink-0 pt-1">
-                                            G{String(i + 1).padStart(2, "0")}
-                                        </span>
-                                        <p className="text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                                            {g}
-                                        </p>
-                                    </div>
-                                </StaggerItem>
-                            ))}
-                        </StaggerContainer>
-                    </Chapter>
-
+            <section className="mx-auto w-full max-w-3xl flex flex-col items-center gap-20">
+                <Chapter title="The hypothesis">
+                    <p className="text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">{detail.vision}</p>
                     <FadeInView>
-                        <ProjectChallenges detail={detail} title="What broke and what changed" />
+                        <blockquote className="mt-6 flex flex-col items-center gap-3">
+                            <Quote size={18} className="text-brand-ember dark:text-brand-peach shrink-0" />
+                            <p
+                                className={cn(
+                                    "text-xl sm:text-2xl leading-snug text-zinc-900 dark:text-zinc-100 italic",
+                                    adlam_display.className
+                                )}
+                            >
+                                A community project is only real when people can post, discuss, and collaborate.
+                            </p>
+                        </blockquote>
                     </FadeInView>
+                </Chapter>
 
-                    <Chapter index="04" title="Notes from the build">
-                        <StaggerContainer className="flex flex-col gap-8">
-                            {detail.vlog.map((v) => (
-                                <StaggerItem key={v.title}>
-                                    <article className="flex flex-col gap-2">
-                                        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
-                                            {v.date}
-                                        </span>
-                                        <h5 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
-                                            {v.title}
-                                        </h5>
-                                        <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed">{v.body}</p>
-                                    </article>
-                                </StaggerItem>
-                            ))}
-                        </StaggerContainer>
-                    </Chapter>
+                <Chapter title="Goals">
+                    <StaggerContainer className="flex flex-col items-center gap-4">
+                        {detail.goals.map((g, i) => (
+                            <StaggerItem key={i}>
+                                <p className="text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                                    {g}
+                                </p>
+                            </StaggerItem>
+                        ))}
+                    </StaggerContainer>
+                </Chapter>
 
-                    <Chapter index="05" title="What I take with me">
-                        <ul className="flex flex-col gap-5">
-                            {detail.learnings.map((l, i) => (
-                                <li
-                                    key={i}
-                                    className={cn(
-                                        "text-lg leading-relaxed text-zinc-900 dark:text-zinc-100",
-                                        adlam_display.className
-                                    )}
-                                >
-                                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500 mr-3">
-                                        L{i + 1}
-                                    </span>
-                                    {l}
-                                </li>
-                            ))}
-                        </ul>
-                    </Chapter>
-                </div>
+                <FadeInView className="w-full">
+                    <ProjectChallenges detail={detail} title="What broke and what changed" />
+                </FadeInView>
+
+                <Chapter title="Notes from the build">
+                    <StaggerContainer className="flex flex-col items-center gap-8">
+                        {detail.vlog.map((v) => (
+                            <StaggerItem key={v.title}>
+                                <article className="flex flex-col items-center gap-2">
+                                    <span className="text-xs text-zinc-600 dark:text-zinc-400">{v.date}</span>
+                                    <h5 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                                        {v.title}
+                                    </h5>
+                                    <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed">{v.body}</p>
+                                </article>
+                            </StaggerItem>
+                        ))}
+                    </StaggerContainer>
+                </Chapter>
+
+                <Chapter title="What I take with me">
+                    <ul className="list-none flex flex-col items-center gap-5">
+                        {detail.learnings.map((l, i) => (
+                            <li
+                                key={i}
+                                className={cn(
+                                    "text-center text-lg leading-relaxed text-zinc-900 dark:text-zinc-100",
+                                    adlam_display.className
+                                )}
+                            >
+                                {l}
+                            </li>
+                        ))}
+                    </ul>
+                </Chapter>
             </section>
         </AnimatedPage>
     )
 }
 
 function Chapter({
-    index,
     title,
     children,
 }: {
-    index: string
     title: string
     children: React.ReactNode
 }) {
     return (
-        <section className="flex flex-col gap-6">
-            <header className="flex flex-col gap-2">
-                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500">
-                    Chapter {index}
-                </span>
-                <h3
-                    className={cn(
-                        "text-3xl sm:text-4xl text-zinc-900 dark:text-white tracking-tight",
-                        adlam_display.className
-                    )}
-                >
-                    {title}
-                </h3>
-                <span className="block w-12 h-px bg-zinc-300 dark:bg-zinc-700 mt-1" />
-            </header>
-            <div className="flex flex-col gap-4">{children}</div>
+        <section className="w-full flex flex-col items-center gap-6 text-center">
+            <h3
+                className={cn(
+                    "text-3xl sm:text-4xl text-zinc-900 dark:text-white tracking-tight",
+                    adlam_display.className
+                )}
+            >
+                {title}
+            </h3>
+            <div className="flex flex-col items-center gap-4">{children}</div>
         </section>
     )
 }

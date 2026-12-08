@@ -7,7 +7,7 @@ export default function ProofRails() {
     return (
         <FadeInView>
             <section
-                className="border-t border-b border-zinc-200 dark:border-zinc-800 py-10 lg:py-12"
+                className="border-t border-b border-zinc-900/10 dark:border-white/10 py-10 lg:py-12"
                 aria-label="Engineering range and authority"
             >
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
@@ -20,7 +20,7 @@ export default function ProofRails() {
                                         <span className="font-mono text-[12px] text-zinc-900 dark:text-zinc-100">
                                             {s.label}
                                         </span>
-                                        <span className="text-[12px] text-zinc-500 dark:text-zinc-500 leading-relaxed">
+                                        <span className="text-[12px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
                                             {s.note}
                                         </span>
                                     </div>
@@ -34,13 +34,13 @@ export default function ProofRails() {
                         <div className="flex flex-col gap-3">
                             {proofRails.authority.map((a) => (
                                 <div key={a.label} className="grid grid-cols-[5rem_auto_1fr] items-baseline gap-3">
-                                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+                                    <span className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
                                         {a.label}
                                     </span>
                                     <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
                                         {a.value}
                                     </span>
-                                    <span className="text-[12px] text-zinc-500 dark:text-zinc-500 truncate">
+                                    <span className="text-[12px] text-zinc-500 dark:text-zinc-400 truncate">
                                         {a.note}
                                     </span>
                                 </div>
@@ -56,10 +56,10 @@ export default function ProofRails() {
 function SectionLabel({ index, label }: { index: string; label: string }) {
     return (
         <div className="flex items-center gap-3">
-            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500">
+            <span className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-400">
                 {index} · {label}
             </span>
-            <span className="flex-1 h-px bg-zinc-200 dark:bg-zinc-800" />
+            <span className="flex-1 h-px bg-zinc-900/10 dark:bg-white/10" />
         </div>
     )
 }

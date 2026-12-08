@@ -48,6 +48,16 @@ const config: Config = {
         "brand-magenta": "#B500B2",
         "brand-pink": "#FF52A0",
         "brand-peach": "#FFA47F",
+        // Peach accent darkened for light backgrounds (5.3:1 on white).
+        "brand-ember": "#b8481d",
+        // Painted-scene surfaces (see components/SceneBackground.tsx).
+        "scene-cloud": "#FBF8EF",
+        "scene-moss": "#2E4A2F",
+        "scene-dusk": "#14221A",
+        // Meadow green from the painting, used as a marker highlight.
+        "marker": "#DDEBCE",
+        "marker-ink": "#46663C",
+        "marker-badge": "#BCD6A0",
         "brand-dark": "#0c0c0c"
       },
       "fontSize": {
@@ -71,6 +81,7 @@ const config: Config = {
         acme: ["Acme", "sans-serif"],
         adlam: ["ADLaM Display", "sans-serif"],
         aclonica: ["Aclonica", "sans-serif"],
+        hand: ["Caveat", "cursive"],
       },
       typography: (theme: any) => ({
         DEFAULT: {

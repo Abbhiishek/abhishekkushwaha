@@ -37,7 +37,7 @@ function RenderResults() {
       onRender={({ item, active }) =>
         typeof item === 'string' ? (
           <div
-            className="w-full h-full p-3 text-xs text-gray-700 uppercase dark:text-zinc-500 cursor-pointer"
+            className="w-full h-full p-3 text-xs text-gray-700 uppercase dark:text-zinc-400 cursor-pointer"
             key={item}
           >
             {item}
@@ -100,7 +100,7 @@ const ResultItem = React.forwardRef(
             <div className="flex gap-2">
               {ancestors.length > 0 &&
                 ancestors.map((ancestor) => (
-                  <div key={ancestor.id} className="text-zinc-500">
+                  <div key={ancestor.id} className="text-zinc-500 dark:text-zinc-400">
                     <span className="mr-2">{ancestor.name}</span>
                     <span>&rsaquo;</span>
                   </div>

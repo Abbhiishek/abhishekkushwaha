@@ -12,10 +12,10 @@ export function BackLink() {
       <Link
         href="/project"
         data-cuelume-hover="tick"
-        className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+        className="inline-flex items-center justify-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
       >
         <ArrowLeft size={14} />
-        Back to systems
+        Back to projects
       </Link>
     </FadeIn>
   );
@@ -24,14 +24,14 @@ export function BackLink() {
 export function ExternalLinks({ project }: { project: Project }) {
   if (!project.githubUrl && !project.liveUrl) return null;
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center justify-center gap-3">
       {project.githubUrl && (
         <a
           href={project.githubUrl}
           data-cuelume-hover="sparkle"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-md ring-1 ring-zinc-300 dark:ring-zinc-700 text-zinc-700 dark:text-zinc-300 text-sm font-medium hover:ring-zinc-900 dark:hover:ring-zinc-100 transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-md ring-1 ring-zinc-900/10 dark:ring-white/10 text-zinc-700 dark:text-zinc-300 text-sm font-medium hover:ring-zinc-900 dark:hover:ring-zinc-100 transition-colors"
         >
           <Github size={14} />
           Source
@@ -62,27 +62,30 @@ export function ProjectChallenges({
   title?: string;
 }) {
   return (
-    <section className="flex flex-col gap-8" aria-label={title}>
-      <div className="flex flex-col gap-3">
+    <section
+      className="flex flex-col items-center gap-8 text-center"
+      aria-label={title}
+    >
+      <div className="flex flex-col items-center gap-3">
         <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
           {title}
         </h2>
-        <p className="max-w-2xl text-zinc-600 dark:text-zinc-400 leading-relaxed">
+        <p className="mx-auto max-w-2xl text-zinc-700 dark:text-zinc-300 leading-relaxed">
           The key product and engineering decisions, written as short
           problem-to-solution notes.
         </p>
       </div>
 
-      <div className="divide-y divide-zinc-200 dark:divide-zinc-800 border-y border-zinc-200 dark:border-zinc-800">
+      <div className="w-full divide-y divide-zinc-900/10 dark:divide-white/10 border-y border-zinc-900/10 dark:border-white/10">
         {detail.challenges.map((challenge) => (
           <article
             key={challenge.title}
-            className="grid grid-cols-1 gap-4 py-8 lg:grid-cols-[minmax(0,18rem)_1fr] lg:gap-10"
+            className="mx-auto flex max-w-3xl flex-col items-center gap-4 py-8 text-center"
           >
             <h3 className="text-xl sm:text-2xl font-semibold leading-snug tracking-tight text-zinc-900 dark:text-zinc-100">
               {challenge.title}
             </h3>
-            <div className="flex flex-col gap-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+            <div className="flex flex-col items-center gap-4 text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
               <p>{challenge.problem}</p>
               <p>
                 <span className="font-medium text-zinc-900 dark:text-zinc-100">
@@ -91,7 +94,7 @@ export function ProjectChallenges({
                 {challenge.approach}
               </p>
               {challenge.outcome && (
-                <p className="border-l-2 border-brand-peach pl-4 text-zinc-700 dark:text-zinc-300">
+                <p className="mx-auto max-w-2xl border-t border-brand-peach pt-4 text-zinc-800 dark:text-zinc-200">
                   {challenge.outcome}
                 </p>
               )}

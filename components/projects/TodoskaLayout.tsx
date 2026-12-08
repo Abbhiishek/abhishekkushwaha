@@ -3,6 +3,7 @@
 import { AnimatedPage } from "@/components/AnimatedList"
 import { BackLink, ExternalLinks, ProjectChallenges } from "@/components/projects/ProjectChrome"
 import { FadeIn, FadeInView, StaggerContainer, StaggerItem } from "@/components/ui/motion"
+import { SectionHeading } from "@/components/ui/section-heading"
 import type { ProjectDetail } from "@/lib/project-details"
 import type { Project } from "@/lib/types"
 import { cn } from "@/utils/cn"
@@ -22,8 +23,8 @@ const terminalSample = [
 
 export default function TodoskaLayout({ project, detail }: Props) {
     return (
-        <AnimatedPage className="w-full flex flex-col gap-16 lg:gap-20 mt-16 lg:mt-10 mb-20 px-2 lg:px-4">
-            <section className="flex flex-col gap-6">
+        <AnimatedPage className="w-full flex flex-col items-center gap-16 lg:gap-20 mt-16 lg:mt-10 mb-20 px-2 lg:px-4 text-center">
+            <section className="mx-auto max-w-3xl flex flex-col items-center gap-6">
                 <BackLink />
 
                 <FadeIn delay={0.18}>
@@ -38,34 +39,34 @@ export default function TodoskaLayout({ project, detail }: Props) {
                 </FadeIn>
 
                 <FadeIn delay={0.26}>
-                    <p className="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 max-w-3xl leading-relaxed">
+                    <p className="mx-auto text-lg sm:text-xl text-zinc-700 dark:text-zinc-300 max-w-3xl leading-relaxed">
                         {project.tagline}
                     </p>
                 </FadeIn>
 
                 <FadeIn delay={0.36}>
-                    <p className="text-base text-zinc-600 dark:text-zinc-400 max-w-3xl leading-relaxed">
+                    <p className="mx-auto text-base text-zinc-700 dark:text-zinc-300 max-w-3xl leading-relaxed">
                         {project.description}
                     </p>
                 </FadeIn>
 
                 <FadeIn delay={0.44}>
-                    <div className="flex flex-wrap items-center gap-5">
+                    <div className="flex flex-wrap items-center justify-center gap-5">
                         <ExternalLinks project={project} />
                     </div>
                 </FadeIn>
             </section>
 
-            <FadeInView>
+            <FadeInView className="w-full">
                 <TerminalDemo />
             </FadeInView>
 
-            <section className="flex flex-col gap-6" aria-label="Vision">
-                <Prompt label="cat vision.md" />
+            <section className="w-full flex flex-col items-center gap-8" aria-label="Vision">
+                <SectionHeading title="The vision" />
                 <FadeInView>
                     <p
                         className={cn(
-                            "text-2xl sm:text-3xl leading-snug text-zinc-900 dark:text-white max-w-4xl",
+                            "mx-auto text-2xl sm:text-3xl leading-snug text-zinc-900 dark:text-white max-w-4xl",
                             adlam_display.className
                         )}
                     >
@@ -74,13 +75,12 @@ export default function TodoskaLayout({ project, detail }: Props) {
                 </FadeInView>
             </section>
 
-            <section className="flex flex-col gap-6" aria-label="Goals">
-                <Prompt label="cat goals.txt" />
-                <StaggerContainer className="flex flex-col gap-2 font-mono text-sm">
+            <section className="w-full flex flex-col items-center gap-8" aria-label="Goals">
+                <SectionHeading title="Goals" />
+                <StaggerContainer className="mx-auto w-full max-w-3xl flex flex-col items-center gap-2 text-sm">
                     {detail.goals.map((g, i) => (
-                        <StaggerItem key={i}>
-                            <div className="flex gap-3 p-3 ring-1 ring-zinc-200 dark:ring-zinc-800 rounded">
-                                <span className="text-brand-peach shrink-0">{`[${String(i + 1).padStart(2, "0")}]`}</span>
+                        <StaggerItem key={i} className="w-full">
+                            <div className="flex justify-center text-center p-3 ring-1 ring-zinc-900/10 dark:ring-white/10 rounded">
                                 <span className="text-zinc-700 dark:text-zinc-300 leading-relaxed">{g}</span>
                             </div>
                         </StaggerItem>
@@ -88,37 +88,33 @@ export default function TodoskaLayout({ project, detail }: Props) {
                 </StaggerContainer>
             </section>
 
-            <FadeInView>
+            <FadeInView className="w-full">
                 <ProjectChallenges detail={detail} />
             </FadeInView>
 
-            <section className="flex flex-col gap-6" aria-label="Vlog">
-                <Prompt label="cat vlog.txt" />
-                <StaggerContainer className="flex flex-col gap-3">
+            <section className="w-full flex flex-col items-center gap-8" aria-label="Vlog">
+                <SectionHeading title="Build notes" />
+                <StaggerContainer className="mx-auto w-full max-w-3xl flex flex-col items-center gap-3">
                     {detail.vlog.map((v) => (
-                        <StaggerItem key={v.title}>
-                            <article className="p-5 rounded-lg ring-1 ring-zinc-200 dark:ring-zinc-800 flex flex-col gap-2">
-                                <header className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-500">
-                                    <span>{v.date}</span>
-                                    <span>/ {v.title.toLowerCase()}</span>
-                                </header>
+                        <StaggerItem key={v.title} className="w-full">
+                            <article className="p-5 rounded-lg ring-1 ring-zinc-900/10 dark:ring-white/10 flex flex-col items-center gap-2 text-center">
+                                <span className="text-xs text-zinc-600 dark:text-zinc-400">{v.date}</span>
                                 <h4 className="font-semibold text-zinc-900 dark:text-zinc-100">{v.title}</h4>
-                                <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">{v.body}</p>
+                                <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">{v.body}</p>
                             </article>
                         </StaggerItem>
                     ))}
                 </StaggerContainer>
             </section>
 
-            <section className="flex flex-col gap-6" aria-label="Learnings">
-                <Prompt label="cat lessons.txt" />
-                <ul className="flex flex-col font-mono text-sm border-l-2 border-zinc-300 dark:border-zinc-700">
+            <section className="w-full flex flex-col items-center gap-8" aria-label="Learnings">
+                <SectionHeading title="What I learned" />
+                <ul className="mx-auto w-full max-w-3xl list-none flex flex-col items-center text-sm">
                     {detail.learnings.map((l, i) => (
                         <li
                             key={i}
-                            className="pl-5 py-3 border-b border-dashed border-zinc-200 dark:border-zinc-800 last:border-b-0"
+                            className="w-full py-3 text-center border-b border-dashed border-zinc-900/10 dark:border-white/10 last:border-b-0"
                         >
-                            <span className="text-zinc-400 dark:text-zinc-600 mr-2">{String(i + 1).padStart(2, "0")}</span>
                             <span className="text-zinc-700 dark:text-zinc-300 leading-relaxed">{l}</span>
                         </li>
                     ))}
@@ -130,7 +126,7 @@ export default function TodoskaLayout({ project, detail }: Props) {
 
 function TerminalDemo() {
     return (
-        <div className="relative overflow-hidden rounded-xl ring-1 ring-zinc-200 dark:ring-zinc-800 bg-zinc-950 text-zinc-200">
+        <div className="mx-auto w-full max-w-3xl text-left relative overflow-hidden rounded-xl ring-1 ring-zinc-200 dark:ring-zinc-800 bg-zinc-950 text-zinc-200">
             <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-800 bg-zinc-900">
                 <div className="flex items-center gap-2">
                     <div className="flex gap-1.5">
@@ -138,18 +134,18 @@ function TerminalDemo() {
                         <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
                         <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
                     </div>
-                    <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+                    <span className="ml-2 font-mono text-xs uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
                         ~/work/todoska
                     </span>
                 </div>
-                <span className="font-mono text-[10px] tracking-[0.18em] text-brand-peach">v1.0.4</span>
+                <span className="font-mono text-xs tracking-[0.18em] text-brand-peach">v1.0.4</span>
             </div>
             <div className="font-mono text-[13px] sm:text-[14px] divide-y divide-zinc-900">
                 {terminalSample.map((line, i) => (
                     <div key={i} className="px-4 py-2.5 flex items-center gap-2">
                         <span className="text-brand-peach">$</span>
                         <span className="text-zinc-200">{line.prompt}</span>
-                        <span className="text-zinc-500">{line.value}</span>
+                        <span className="text-zinc-500 dark:text-zinc-400">{line.value}</span>
                     </div>
                 ))}
                 <div className="px-4 py-2.5 flex items-center gap-2 text-zinc-400">
@@ -160,12 +156,3 @@ function TerminalDemo() {
         </div>
     )
 }
-
-function Prompt({ label }: { label: string }) {
-    return (
-        <div className="font-mono text-sm text-zinc-500">
-            <span className="text-brand-peach">$</span> {label}
-        </div>
-    )
-}
-

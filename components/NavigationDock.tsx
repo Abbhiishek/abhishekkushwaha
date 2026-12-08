@@ -63,7 +63,7 @@ function DesktopDock({ path }: { path: string }) {
       aria-label="Primary navigation"
       onMouseMove={(event) => mouseY.set(event.clientY)}
       onMouseLeave={() => mouseY.set(Number.POSITIVE_INFINITY)}
-      className="pointer-events-auto flex flex-col items-center gap-1.5 rounded-2xl border border-white/40 bg-white/72 p-2 shadow-[0_18px_60px_rgba(15,23,42,0.16)] backdrop-blur-2xl dark:border-white/10 dark:bg-zinc-950/72 dark:shadow-black/45"
+      className="pointer-events-auto flex flex-col items-center gap-1.5 rounded-full px-1.5 py-2.5 border border-white/60 bg-scene-cloud/55 backdrop-blur-xl shadow-[0_8px_30px_-12px_rgba(22,44,26,0.35)] dark:border-white/10 dark:bg-scene-dusk/55 dark:shadow-black/40"
     >
       {NavbarItems.map((item) => (
         <DockButton
@@ -78,7 +78,7 @@ function DesktopDock({ path }: { path: string }) {
         </DockButton>
       ))}
 
-      <span className="my-1 h-px w-6 bg-zinc-300/80 dark:bg-zinc-700/80" />
+      <span className="my-1 h-px w-5 bg-scene-moss/15 dark:bg-white/15" />
 
       {mounted && (
         <DockButton
@@ -147,7 +147,7 @@ function MobileDock({ path }: { path: string }) {
           initial={{ opacity: 0, y: 10, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 10, scale: 0.98 }}
-          className="grid w-full grid-cols-4 gap-1.5 rounded-2xl border border-white/50 bg-white/82 p-2 shadow-[0_18px_60px_rgba(15,23,42,0.18)] backdrop-blur-2xl dark:border-white/10 dark:bg-zinc-950/82 dark:shadow-black/45"
+          className="grid w-full grid-cols-5 gap-1.5 rounded-3xl p-2 border border-white/60 bg-scene-cloud/55 backdrop-blur-xl shadow-[0_8px_30px_-12px_rgba(22,44,26,0.35)] dark:border-white/10 dark:bg-scene-dusk/55 dark:shadow-black/40"
         >
           {secondaryItems.map((item) => {
             const active = isRouteActive(path, item.slug);
@@ -160,30 +160,38 @@ function MobileDock({ path }: { path: string }) {
                   setMoreOpen(false);
                 }}
                 className={cn(
-                  'flex h-10 items-center justify-center rounded-xl transition-colors',
+                  'flex h-10 items-center justify-center rounded-full transition-colors',
                   active
-                    ? 'bg-brand-purple/20 text-brand-pink ring-1 ring-brand-purple/35'
-                    : 'text-zinc-600 hover:bg-zinc-200/70 dark:text-zinc-400 dark:hover:bg-white/10'
+                    ? 'bg-marker text-marker-ink dark:bg-marker/20 dark:text-marker'
+                    : 'text-zinc-700 hover:bg-marker/45 hover:text-marker-ink dark:text-zinc-300 dark:hover:bg-marker/15 dark:hover:text-marker'
                 )}
               >
                 <item.icon size={17} />
               </button>
             );
           })}
+          <button
+            aria-label={soundEnabled ? 'Mute sounds' : 'Enable sounds'}
+            aria-pressed={soundEnabled}
+            data-cuelume-silent="true"
+            onClick={toggleSound}
+            className="flex h-10 items-center justify-center rounded-full transition-colors text-zinc-700 hover:bg-marker/45 hover:text-marker-ink dark:text-zinc-300 dark:hover:bg-marker/15 dark:hover:text-marker"
+          >
+            {soundEnabled ? <Volume2 size={17} /> : <VolumeX size={17} />}
+          </button>
         </motion.div>
       )}
 
-      <motion.nav
+      <nav
         aria-label="Primary navigation"
-        onMouseMove={(event) => mouseX.set(event.clientX)}
-        onMouseLeave={() => mouseX.set(Number.POSITIVE_INFINITY)}
-        className="flex items-center gap-1.5 rounded-2xl border border-white/50 bg-white/78 p-2 shadow-[0_18px_60px_rgba(15,23,42,0.2)] backdrop-blur-2xl dark:border-white/10 dark:bg-zinc-950/78 dark:shadow-black/45"
+        className="flex w-full items-center justify-between gap-1 rounded-full p-1.5 border border-white/60 bg-scene-cloud/55 backdrop-blur-xl shadow-[0_8px_30px_-12px_rgba(22,44,26,0.35)] dark:border-white/10 dark:bg-scene-dusk/55 dark:shadow-black/40"
       >
         {primaryItems.map((item) => (
           <DockButton
             key={item.slug}
             axis="x"
             mouse={mouseX}
+            fluid
             label={item.name}
             active={isRouteActive(path, item.slug)}
             onClick={() => {
@@ -198,6 +206,7 @@ function MobileDock({ path }: { path: string }) {
         <DockButton
           axis="x"
           mouse={mouseX}
+          fluid
           label={moreOpen ? 'Close' : 'More'}
           active={moreOpen || secondaryActive}
           onClick={() => setMoreOpen((value) => !value)}
@@ -206,33 +215,24 @@ function MobileDock({ path }: { path: string }) {
           {moreOpen ? <X size={16} /> : <MoreHorizontal size={17} />}
         </DockButton>
 
-        <span className="mx-0.5 h-6 w-px bg-zinc-300/80 dark:bg-zinc-700/80" />
+        <span className="h-6 w-px shrink-0 bg-scene-moss/15 dark:bg-white/15" />
 
-        {mounted && (
-          <DockButton
-            axis="x"
-            mouse={mouseX}
-            label="Theme"
-            active={false}
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            toggleCue="toggle"
-          >
-            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-          </DockButton>
-        )}
         <DockButton
           axis="x"
           mouse={mouseX}
-          label={soundEnabled ? 'Mute sounds' : 'Enable sounds'}
+          fluid
+          label="Theme"
           active={false}
-          onClick={toggleSound}
-          silent
+          onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+          toggleCue="toggle"
         >
-          {soundEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
+          {mounted &&
+            (theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />)}
         </DockButton>
         <DockButton
           axis="x"
           mouse={mouseX}
+          fluid
           label="Command"
           active={false}
           onClick={query.toggle}
@@ -240,7 +240,7 @@ function MobileDock({ path }: { path: string }) {
         >
           <Command size={16} />
         </DockButton>
-      </motion.nav>
+      </nav>
     </div>
   );
 }
@@ -254,10 +254,13 @@ function DockButton({
   hoverCue = 'tick',
   toggleCue,
   silent = false,
+  fluid = false,
   children,
 }: {
   axis: 'x' | 'y';
   mouse: MotionValue<number>;
+  /** Touch layout: share the bar width at a fixed 40px height, no magnification. */
+  fluid?: boolean;
   label: string;
   active: boolean;
   onClick: () => void;
@@ -303,23 +306,24 @@ function DockButton({
       data-cuelume-toggle={silent ? undefined : toggleCue}
       data-cuelume-press={silent || toggleCue ? undefined : 'press'}
       data-cuelume-release={silent || toggleCue ? undefined : 'release'}
-      style={{ width: size, height: size }}
+      style={fluid ? undefined : { width: size, height: size }}
       className={cn(
-        'group relative grid shrink-0 place-items-center rounded-xl text-zinc-600 outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-brand-pink/70 dark:text-zinc-400',
+        'group relative grid place-items-center rounded-full text-zinc-700 outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-marker-ink/60 dark:text-zinc-300 dark:focus-visible:ring-marker/70',
+        fluid ? 'h-10 min-w-0 flex-1' : 'shrink-0',
         active
-          ? 'bg-brand-purple/20 text-brand-pink ring-1 ring-brand-purple/40'
-          : 'hover:bg-zinc-200/70 hover:text-zinc-900 dark:hover:bg-white/10 dark:hover:text-zinc-100'
+          ? 'bg-marker text-marker-ink dark:bg-marker/20 dark:text-marker'
+          : 'hover:bg-marker/45 hover:text-marker-ink dark:hover:bg-marker/15 dark:hover:text-marker'
       )}
     >
       <motion.span
         className="grid place-items-center"
-        style={{ scale: iconScale }}
+        style={fluid ? undefined : { scale: iconScale }}
       >
         {children}
       </motion.span>
       <span
         className={cn(
-          'pointer-events-none absolute z-50 whitespace-nowrap rounded-md bg-zinc-950 px-2 py-1 text-[11px] font-medium text-white opacity-0 shadow-xl transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 dark:bg-white dark:text-zinc-950',
+          'pointer-events-none absolute z-50 whitespace-nowrap rounded-full bg-marker px-2.5 py-1 text-xs font-medium text-marker-ink opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100',
           axis === 'x'
             ? '-top-9 left-1/2 -translate-x-1/2'
             : 'left-12 top-1/2 -translate-y-1/2'

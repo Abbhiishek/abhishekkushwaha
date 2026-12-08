@@ -1,5 +1,5 @@
 ---
-title: 'vaaniflow: The Open-Source Dictation Platform for Windows'
+title: 'VaaniFlow: The Open-Source Dictation Platform for Windows'
 description: 'How VaaniFlow turns a global shortcut, chunked speech recognition, deterministic text processing, personal vocabulary, and Windows text injection into a system-wide dictation workflow.'
 date: '2026-07-13'
 tags: speech-to-text, windows, electron, whisper, open-source

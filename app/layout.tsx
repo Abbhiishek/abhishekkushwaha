@@ -1,6 +1,7 @@
+import { DevAgentation } from '@/components/DevAgentation';
 import NavbarLayout from '@/components/NavbarLayout';
+import { SceneBackground } from '@/components/SceneBackground';
 import { SoundProvider } from '@/components/SoundProvider';
-import { Noise } from '@/components/ui/noise';
 import { ogImageUrl } from '@/lib/og-metadata';
 import { getSiteUrl } from '@/lib/site';
 import { cn } from '@/utils/cn';
@@ -9,7 +10,7 @@ import { ThemeProvider } from 'next-themes';
 import './globals.css';
 
 const description =
-  'AI product engineer building real-time intelligent systems — voice agents, LLM evaluation, guardrails, semantic caching, WebRTC, and the multi-tenant SaaS plumbing behind them. Currently leading engineering at HyrecruitAI.';
+  'AI product engineer building real-time intelligent systems — voice agents, LLM evaluation, guardrails, semantic caching, WebRTC, and the multi-tenant SaaS plumbing behind them.';
 const name = 'Abhishek Kushwaha';
 const tagline = 'AI product engineer · Real-time intelligent systems';
 const homeOgImage = ogImageUrl({
@@ -45,7 +46,6 @@ export const metadata: Metadata = {
     'TypeScript AI',
     'product engineer',
     'senior AI engineer',
-    'HyrecruitAI',
     'Abhishek Kushwaha Portfolio',
     'Abhishek Kushwaha Blog',
     'Abhishek Kushwaha Projects',
@@ -96,15 +96,16 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          `relative overflow-hidden bg-white text-zinc-900 dark:bg-brand-dark dark:text-zinc-100 font-sans transition-colors duration-200`
+          `relative overflow-hidden bg-scene-cloud text-zinc-900 dark:bg-scene-dusk dark:text-zinc-100 font-sans transition-colors duration-200`
         )}
       >
         <ThemeProvider attribute="class">
           <SoundProvider>
-            <Noise />
+            <SceneBackground />
             <NavbarLayout>{children}</NavbarLayout>
           </SoundProvider>
         </ThemeProvider>
+        <DevAgentation />
       </body>
     </html>
   );
