@@ -13,6 +13,12 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["exec", "vite", "dev", "--port", "3031"],
       "port": 3031
+    },
+    {
+      "name": "portfolio-next-prod",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["exec", "next", "start", "--port", "3040"],
+      "port": 3040
     }
   ]
 }

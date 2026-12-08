@@ -2,30 +2,27 @@ import { DevAgentation } from '@/components/DevAgentation';
 import NavbarLayout from '@/components/NavbarLayout';
 import { SceneBackground } from '@/components/SceneBackground';
 import { SoundProvider } from '@/components/SoundProvider';
-import { ogImageUrl } from '@/lib/og-metadata';
 import { getSiteUrl } from '@/lib/site';
 import { cn } from '@/utils/cn';
 import type { Metadata } from 'next';
 import { ThemeProvider } from 'next-themes';
 import './globals.css';
 
-const description =
-  'AI product engineer building real-time intelligent systems — voice agents, LLM evaluation, guardrails, semantic caching, WebRTC, and the multi-tenant SaaS plumbing behind them.';
 const name = 'Abhishek Kushwaha';
-const tagline = 'AI product engineer · Real-time intelligent systems';
-const homeOgImage = ogImageUrl({
-  title: 'home@abhishekkushwaha',
-  eyebrow: 'AI product engineer',
-  background: 'HOME',
-});
+const role = 'AI product engineer';
+const title = `${name} | ${role}`;
+const description =
+  'I take AI from a promising demo to something people rely on: voice agents, LLM evals, search and AI products.';
+// A pre-rendered JPEG (from /api/og?scene=sharp) keeps the home card small
+// enough for chat apps that drop large preview images.
+const homeOgImage = '/og-home.jpg';
 
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${name} — ${tagline}`,
-    absolute: `${name} — AI product engineer`,
+    default: title,
     template: `%s | ${name}`,
   },
   description,
@@ -53,8 +50,9 @@ export const metadata: Metadata = {
   ],
   applicationName: name,
   openGraph: {
-    title: `${name} — ${tagline}`,
+    title,
     description,
+    siteName: name,
     type: 'website',
     locale: 'en_US',
     emails: ['abhishekkushwaha1479@gmail.com'],
@@ -64,13 +62,13 @@ export const metadata: Metadata = {
         url: homeOgImage,
         width: 1200,
         height: 630,
-        alt: `${name} — AI product engineer`,
+        alt: title,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${name} — ${tagline}`,
+    title,
     description,
     creator: '@abbhishekstwt',
     images: [homeOgImage],

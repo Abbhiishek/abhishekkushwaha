@@ -17,14 +17,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { slug } = await params
     const project = getProjectBySlug(slug)
     if (!project) return { title: "Project Not Found" }
-    const image = ogImageUrl({
-        title: `${project.title}@abhishekkushwaha`,
-        eyebrow: "Project by Abhishek Kushwaha",
-        background: "PROJECT",
-    })
+    const image = ogImageUrl({ title: project.title, eyebrow: project.tagline })
 
     return {
-        title: `${project.title} - ${project.tagline}`,
+        title: `${project.title}: ${project.tagline}`,
         description: project.description,
         keywords: [project.title, project.judgment, ...project.stack].join(", "),
         openGraph: {

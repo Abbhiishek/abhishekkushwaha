@@ -1,81 +1,64 @@
-import type { Metadata } from "next"
+import type { Metadata } from 'next';
 
-const siteHandle = "abhishekkushwaha"
+export const siteName = 'Abhishek Kushwaha';
 
+/** URL of the generated social card (see app/api/og). */
 export function ogImageUrl({
-    title,
-    eyebrow,
-    background,
+  title,
+  eyebrow,
 }: {
-    title: string
-    eyebrow?: string
-    background?: string
+  title: string;
+  /** The marker pill under the title. */
+  eyebrow?: string;
 }) {
-    const params = new URLSearchParams({
-        title,
-        eyebrow: eyebrow ?? "Abhishek Kushwaha",
-        background: background ?? title,
-    })
+  const params = new URLSearchParams({
+    title,
+    eyebrow: eyebrow ?? siteName,
+  });
 
-    return `/api/og?${params.toString()}`
+  return `/api/og?${params.toString()}`;
 }
 
+function card(url: string, alt: string) {
+  return [{ url, width: 1200, height: 630, alt }];
+}
+
+/** Social title, description and card for a top-level page. */
 export function pageSocialMetadata({
-    page,
-    title,
-    description,
+  title,
+  description,
 }: {
-    page: string
-    title: string
-    description: string
-}): Pick<Metadata, "openGraph" | "twitter"> {
-    const label = `${page}@${siteHandle}`
-    const image = ogImageUrl({
-        title: label,
-        eyebrow: title,
-        background: page.toUpperCase(),
-    })
+  /** Kept for callers; the card no longer prints a terminal-style label. */
+  page?: string;
+  title: string;
+  description: string;
+}): Pick<Metadata, 'openGraph' | 'twitter'> {
+  const fullTitle = `${title} | ${siteName}`;
+  const images = card(ogImageUrl({ title }), fullTitle);
 
-    return {
-        openGraph: {
-            title: label,
-            description,
-            images: [image],
-        },
-        twitter: {
-            card: "summary_large_image",
-            title: label,
-            description,
-            images: [image],
-        },
-    }
+  return {
+    openGraph: { title: fullTitle, description, siteName, images },
+    twitter: {
+      card: 'summary_large_image',
+      title: fullTitle,
+      description,
+      images,
+    },
+  };
 }
 
+/** Social metadata for a blog post: the post title on the card. */
 export function blogSocialMetadata({
-    title,
-    description,
+  title,
+  description,
 }: {
-    title: string
-    description: string
-}): Pick<Metadata, "openGraph" | "twitter"> {
-    const image = ogImageUrl({
-        title,
-        eyebrow: "Blog by Abhishek Kushwaha",
-        background: "BLOG",
-    })
+  title: string;
+  description: string;
+}): Pick<Metadata, 'openGraph' | 'twitter'> {
+  const images = card(ogImageUrl({ title }), title);
 
-    return {
-        openGraph: {
-            title,
-            description,
-            type: "article",
-            images: [image],
-        },
-        twitter: {
-            card: "summary_large_image",
-            title,
-            description,
-            images: [image],
-        },
-    }
+  return {
+    openGraph: { title, description, type: 'article', siteName, images },
+    twitter: { card: 'summary_large_image', title, description, images },
+  };
 }
