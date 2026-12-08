@@ -14,6 +14,7 @@ import {
   ExternalLinkSquareIcon,
   FireIcon,
   HomeIcon,
+  LaptopIcon,
   MoonIcon,
   MultipleCrossCancelIcon,
   PencilEditIcon,
@@ -39,6 +40,7 @@ function make(icon: IconSvgElement, name: string) {
 }
 
 export const Home = make(HomeIcon, 'Home');
+export const Laptop = make(LaptopIcon, 'Laptop');
 export const User = make(UserIcon, 'User');
 export const Code = make(CodeIcon, 'Code');
 export const Pencil = make(PencilEditIcon, 'Pencil');

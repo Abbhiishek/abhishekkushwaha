@@ -8,31 +8,15 @@ import {
 } from '@/components/ui/blueprint';
 import { InkIn } from '@/components/ui/ink';
 import { SectionHeading } from '@/components/ui/section-heading';
-import { stack, type TechItem } from '@/lib/tech';
+import { stack, stackBrand, type TechItem } from '@/lib/tech';
 import { cn } from '@/utils/cn';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useState, type SyntheticEvent } from 'react';
 
-/**
- * Each tool's own brand colours (tile background and glyph). Only tools listed
- * here appear on the home page; the full list lives on /tech.
- */
-const brand: Record<string, { bg: string; fg?: string; label?: string }> = {
-  TypeScript: { bg: '#3178C6' },
-  Python: { bg: '#3776AB', fg: '#FFD43B' },
-  Rust: { bg: '#B7410E' },
-  'Next.js': { bg: '#000000' },
-  Tauri: { bg: '#24C8DB', fg: '#0F172A' },
-  'React Native': { bg: '#20232A', fg: '#61DAFB' },
-  'Tailwind CSS': { bg: '#0EA5E9' },
-  'Node.js': { bg: '#5FA04E' },
-  Redis: { bg: '#FF4438' },
-  PostgreSQL: { bg: '#4169E1', label: 'Postgres' },
-  Azure: { bg: '#0078D4' },
-  'Docker + Compose': { bg: '#2496ED', label: 'Docker' },
-  Cloudflare: { bg: '#F38020' },
-  Kubernetes: { bg: '#326CE5' },
-};
+// Brand colours live with the data, shared with /tech. The home page shows
+// the tools from the original set only.
+const homeTools = new Set(['TypeScript', 'Python', 'Rust', 'Next.js', 'Tauri', 'React Native', 'Tailwind CSS', 'Node.js', 'Redis', 'PostgreSQL', 'Azure', 'Docker + Compose', 'Cloudflare', 'Kubernetes', '.NET']);
+const brand = Object.fromEntries(Object.entries(stackBrand).filter(([k]) => homeTools.has(k)));
 
 // Straight from the /tech page data, grouped by layer, so the two never drift.
 const groups = stack

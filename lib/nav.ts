@@ -2,7 +2,7 @@
 import { Briefcase, Code, Fire, Home, Pencil, User } from "@/components/ui/icons";
 
 // Pages still being reworked: listed in development, hidden in production.
-export const DEV_ONLY = new Set(["/tech"]);
+export const DEV_ONLY = new Set<string>([]);
 const isDev = process.env.NODE_ENV === "development";
 
 const allNavbarItems = [
