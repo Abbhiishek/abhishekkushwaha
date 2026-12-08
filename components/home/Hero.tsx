@@ -9,7 +9,7 @@ import {
   useReducedMotion,
   type Transition,
 } from 'framer-motion';
-import { ArrowRight, Mail } from 'lucide-react';
+import { ArrowRight, Mail } from '@/components/ui/icons';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';

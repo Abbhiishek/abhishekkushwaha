@@ -11,7 +11,7 @@ import { links } from '@/lib/links';
 import { adlam_display } from '@/utils/font';
 import { cn } from '@/utils/cn';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Check, Copy, Mail } from 'lucide-react';
+import { Check, Copy, Mail } from '@/components/ui/icons';
 import { useState, useSyncExternalStore } from 'react';
 
 const EMAIL = 'abhishekkushwaha1479@gmail.com';

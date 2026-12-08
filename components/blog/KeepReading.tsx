@@ -3,7 +3,7 @@ import { BuildInView, BuildReveal } from '@/components/ui/blueprint';
 import { InkIn } from '@/components/ui/ink';
 import type { BlogPost } from '@/lib/types';
 import { cn } from '@/utils/cn';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight } from '@/components/ui/icons';
 import Link from 'next/link';
 
 /** "Keep reading": a short list of other posts under an article. */

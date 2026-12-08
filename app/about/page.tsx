@@ -8,14 +8,9 @@ import { pageSocialMetadata } from '@/lib/og-metadata';
 import { profileImagePath } from '@/lib/site';
 import { cn } from '@/utils/cn';
 import { adlam_display } from '@/utils/font';
-import {
-  ArrowUpRight,
-  BrainCircuit,
-  Briefcase,
-  Hammer,
-  ShieldCheck,
-  type LucideIcon,
-} from 'lucide-react';
+import type { Glyph } from '@/components/projects/frames';
+import { BrainCircuit, Hammer, ShieldCheck } from 'lucide-react';
+import { Briefcase, ExternalLink } from '@/components/ui/icons';
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -32,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 /** One sentence each; the marked part is what matters. */
-const now: { lead: string; mark: string; icon: LucideIcon; tail: string }[] = [
+const now: { lead: string; mark: string; icon: Glyph; tail: string }[] = [
   { lead: "I'm an", mark: 'SDE 2 at Spreetail', icon: Briefcase, tail: '.' },
   {
     lead: "I'm building",
@@ -281,7 +276,7 @@ function Band({
 }
 
 /** A small icon tile set inline with the text, like the hero badges on home. */
-function Badge({ icon: Icon }: { icon: LucideIcon }) {
+function Badge({ icon: Icon }: { icon: Glyph }) {
   return (
     <span
       aria-hidden

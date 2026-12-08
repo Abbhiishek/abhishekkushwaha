@@ -1,5 +1,5 @@
 
-import { BookOpen, BriefcaseBusiness, Code, Flame, Home, PenLine, User } from "lucide-react";
+import { Briefcase, Code, Fire, Home, Pencil, User } from "@/components/ui/icons";
 
 // Pages still being reworked: listed in development, hidden in production.
 export const DEV_ONLY = new Set(["/tech"]);
@@ -24,17 +24,17 @@ const allNavbarItems = [
     {
         name: "Blogs",
         slug: "/blog",
-        icon: PenLine,
+        icon: Pencil,
     },
     {
         name: "Tech",
         slug: "/tech",
-        icon: Flame,
+        icon: Fire,
     },
     {
         name: "Work",
         slug: "/work",
-        icon: BriefcaseBusiness,
+        icon: Briefcase,
     },
 ];
 

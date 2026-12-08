@@ -17,16 +17,8 @@ import { InterviewTurn } from '@/components/projects/scenes/InterviewTurn';
 import { BuildInView, BuildReveal } from '@/components/ui/blueprint';
 import type { Project } from '@/lib/types';
 import { cn } from '@/utils/cn';
-import {
-  ArrowUpRight,
-  BadgeCheck,
-  ClipboardCheck,
-  FileSearch,
-  Mic,
-  MonitorPlay,
-  Radio,
-  type LucideIcon,
-} from 'lucide-react';
+import { BadgeCheck, ClipboardCheck, FileSearch, Mic, MonitorPlay, Radio, type LucideIcon } from 'lucide-react';
+import { ExternalLink } from '@/components/ui/icons';
 import Image from 'next/image';
 import Link from 'next/link';
 import { workExperiences } from '@/lib/work';

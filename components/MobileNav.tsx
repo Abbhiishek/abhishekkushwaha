@@ -1,7 +1,8 @@
 import { NavbarItems } from "@/lib/nav";
 import { cn } from "@/utils/cn";
 import { useKBar } from "kbar";
-import { Command, MoreHorizontal, Moon, Sun, X } from "lucide-react";
+import { Close, Moon, More, Sun } from "@/components/ui/icons";
+import { Command } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -123,9 +124,9 @@ export default function MobileNavBar({ path }: { path: string }) {
                     aria-expanded={moreOpen}
                 >
                     {moreOpen ? (
-                        <X size={18} className="text-brand-pink" />
+                        <Close size={18} className="text-brand-pink" />
                     ) : (
-                        <MoreHorizontal
+                        <More
                             size={19}
                             className={secondaryActive ? "text-brand-pink" : "text-zinc-600 dark:text-zinc-400"}
                         />

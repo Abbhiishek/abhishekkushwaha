@@ -13,7 +13,8 @@ import { KabootrNoUpload } from '@/components/projects/scenes/KabootrNoUpload';
 import { BuildInView, BuildReveal } from '@/components/ui/blueprint';
 import type { Project } from '@/lib/types';
 import { cn } from '@/utils/cn';
-import { ArrowUpRight, Lock } from 'lucide-react';
+import { Lock } from 'lucide-react';
+import { ExternalLink } from '@/components/ui/icons';
 
 const tools = [
   {
@@ -191,7 +192,7 @@ export default function KabootrPage({ project }: { project: Project }) {
                   className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-scene-cloud dark:text-zinc-900 dark:hover:bg-white"
                 >
                   Open {t.name}
-                  <ArrowUpRight aria-hidden size={14} />
+                  <ExternalLink aria-hidden size={14} />
                 </a>
               </div>
             </BuildReveal>

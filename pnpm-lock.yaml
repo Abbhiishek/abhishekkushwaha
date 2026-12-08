@@ -8,6 +8,12 @@ importers:
 
   .:
     dependencies:
+      '@pikaicons/core-free':
+        specifier: ^0.2.0
+        version: 0.2.0
+      '@pikaicons/react':
+        specifier: ^0.1.0
+        version: 0.1.0(react@19.3.1)
       '@tailwindcss/typography':
         specifier: ^0.5.13
         version: 0.5.19(tailwindcss@3.4.19)
@@ -1017,6 +1023,14 @@ packages:
 
   '@oxc-project/types@0.161.0':
     resolution: {integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==}
+
+  '@pikaicons/core-free@0.2.0':
+    resolution: {integrity: sha512-+k2cdeeRrvgyxGoXnVZkUFGnj41hj0Abhm8wczslOi1r17pJJBVhQheSF0+xVLnRorUbYJIolRwsQCUk8NEYEA==}
+
+  '@pikaicons/react@0.1.0':
+    resolution: {integrity: sha512-nsYPlDDKFCp34oRuVGGVTddOf+7iQpDR3Gue96ofLm6/TRsnRQpYkLhNZ0DrGcwXFe19WBhVKk+FaW9bHdEwwA==}
+    peerDependencies:
+      react: '>=17'
 
   '@poppinss/colors@4.1.6':
     resolution: {integrity: sha512-H9xkIdFswbS8n1d6vmRd8+c10t2Qe+rZITbbDHHkQixH5+2x1FDGmi/0K+WgWiqQFKPSlIYB7jlH6Kpfn6Fleg==}
@@ -4577,6 +4591,12 @@ snapshots:
   '@nolyfill/is-core-module@1.0.39': {}
 
   '@oxc-project/types@0.161.0': {}
+
+  '@pikaicons/core-free@0.2.0': {}
+
+  '@pikaicons/react@0.1.0(react@19.3.1)':
+    dependencies:
+      react: 19.3.1
 
   '@poppinss/colors@4.1.6':
     dependencies:

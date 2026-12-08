@@ -12,15 +12,8 @@ import {
   type MotionValue,
 } from 'framer-motion';
 import { useKBar } from 'kbar';
-import {
-  Command,
-  MoreHorizontal,
-  Moon,
-  Sun,
-  Volume2,
-  VolumeX,
-  X,
-} from 'lucide-react';
+import { Close, Moon, More, Sun } from '@/components/ui/icons';
+import { Command, Volume2, VolumeX } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -212,7 +205,7 @@ function MobileDock({ path }: { path: string }) {
           onClick={() => setMoreOpen((value) => !value)}
           toggleCue={moreOpen ? 'droplet' : 'bloom'}
         >
-          {moreOpen ? <X size={16} /> : <MoreHorizontal size={17} />}
+          {moreOpen ? <Close size={16} /> : <More size={17} />}
         </DockButton>
 
         <span className="h-6 w-px shrink-0 bg-scene-moss/15 dark:bg-white/15" />

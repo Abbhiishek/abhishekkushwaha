@@ -5,7 +5,7 @@ import { InkIn } from '@/components/ui/ink';
 import { pageSocialMetadata } from '@/lib/og-metadata';
 import { workByGroup, type WorkExperience } from '@/lib/work';
 import { cn } from '@/utils/cn';
-import { ArrowRight, ArrowUpRight, Briefcase } from 'lucide-react';
+import { ArrowRight, Briefcase, ExternalLink } from '@/components/ui/icons';
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -296,7 +296,7 @@ function CompanyName({ work }: { work: WorkExperience }) {
       className="group/link inline-flex items-baseline gap-1 hover:underline hover:decoration-2 hover:underline-offset-8"
     >
       {work.company}
-      <ArrowUpRight
+      <ExternalLink
         aria-hidden
         className="h-[0.5em] w-[0.5em] shrink-0 text-zinc-600 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 dark:text-zinc-400"
       />

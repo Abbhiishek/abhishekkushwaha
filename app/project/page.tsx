@@ -19,7 +19,8 @@ import { pageSocialMetadata } from '@/lib/og-metadata';
 import { getProjectBySlug, projects } from '@/lib/project';
 import type { Project } from '@/lib/types';
 import { cn } from '@/utils/cn';
-import { ArrowRight, ArrowUpRight, Hammer } from 'lucide-react';
+import { Hammer } from 'lucide-react';
+import { ArrowRight, ExternalLink } from '@/components/ui/icons';
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -185,7 +186,7 @@ export default function ProjectsIndex() {
                       className="group inline-flex items-center gap-1 font-medium text-marker-ink underline-offset-4 hover:underline dark:text-marker"
                     >
                       {s.name}
-                      <ArrowUpRight
+                      <ExternalLink
                         aria-hidden
                         size={14}
                         className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -317,7 +318,7 @@ function ChapterText({ project, note }: { project: Project; note: string }) {
             className="inline-flex items-center gap-1 px-2 py-2.5 text-sm font-medium text-marker-ink underline-offset-4 hover:underline dark:text-marker"
           >
             Visit
-            <ArrowUpRight aria-hidden size={14} />
+            <ExternalLink aria-hidden size={14} />
           </a>
         )}
       </div>

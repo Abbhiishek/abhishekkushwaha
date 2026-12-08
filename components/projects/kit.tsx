@@ -10,12 +10,8 @@ import { getBlogPostBySlug } from '@/lib/blogs';
 import { getNextProject } from '@/lib/project';
 import type { Project } from '@/lib/types';
 import { cn } from '@/utils/cn';
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Github,
-} from 'lucide-react';
+import { Github } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ExternalLink } from '@/components/ui/icons';
 import Image from 'next/image';
 import Link from 'next/link';
 import { display } from './frames';
@@ -119,7 +115,7 @@ export function ProjectLinks({
           className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-scene-cloud dark:text-zinc-900 dark:hover:bg-white"
         >
           {visitLabel ?? `Visit ${project.title}`}
-          <ArrowUpRight aria-hidden size={14} />
+          <ExternalLink aria-hidden size={14} />
         </a>
       )}
       {project.githubUrl && (
@@ -141,7 +137,7 @@ export function ProjectLinks({
           className="inline-flex items-center gap-1.5 px-2 py-2.5 text-sm font-medium text-marker-ink underline-offset-4 hover:underline dark:text-marker"
         >
           Read the build story
-          <ArrowUpRight aria-hidden size={14} />
+          <ExternalLink aria-hidden size={14} />
         </Link>
       )}
     </div>

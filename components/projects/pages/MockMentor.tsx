@@ -15,7 +15,8 @@ import { MockMentorQuiz } from '@/components/projects/scenes/MockMentorQuiz';
 import { BuildInView, BuildReveal } from '@/components/ui/blueprint';
 import type { Project } from '@/lib/types';
 import { cn } from '@/utils/cn';
-import { EyeOff, Globe, Scale, ShieldCheck, Trophy } from 'lucide-react';
+import { EyeOff, Globe, Scale, ShieldCheck } from 'lucide-react';
+import { Trophy } from '@/components/ui/icons';
 import Image from 'next/image';
 import { SiAndroid, SiOpenai } from 'react-icons/si';
 

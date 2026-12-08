@@ -7,7 +7,7 @@ import { series } from '@/lib/series';
 import { pageSocialMetadata } from '@/lib/og-metadata';
 import type { BlogPost } from '@/lib/types';
 import { cn } from '@/utils/cn';
-import { ArrowRight, PenLine } from 'lucide-react';
+import { ArrowRight, Pencil } from '@/components/ui/icons';
 import { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -41,7 +41,7 @@ export default function Blogs() {
             Notes from the{' '}
             <span className="whitespace-nowrap">
               <span className={marker}>
-                <Badge icon={PenLine} />
+                <Badge icon={Pencil} />
                 build
               </span>
               .
