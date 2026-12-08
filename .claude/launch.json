@@ -7,6 +7,12 @@
       "runtimeArgs": ["dev"],
       "port": 3030,
       "autoPort": true
+    },
+    {
+      "name": "portfolio-vinext",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["exec", "vite", "dev", "--port", "3031"],
+      "port": 3031
     }
   ]
 }
