@@ -18,10 +18,19 @@ export const RENDER_AT = 0.75; // after a box starts
 
 export const INK = 'text-[#2563EB] dark:text-[#8AB4FF]';
 
-/** Shared by everything inside a <BuildInView>: whether to play, and how fast. */
-const BuildContext = createContext<{ play: boolean; pace: number }>({
+/**
+ * Shared by everything inside a <BuildInView>: whether to play, how fast, and
+ * whether to draw blueprints at all. `quiet` sections skip the construction
+ * pass and just rise into place, so the blueprint stays a hero-only moment.
+ */
+const BuildContext = createContext<{
+  play: boolean;
+  pace: number;
+  quiet: boolean;
+}>({
   play: true,
   pace: 1,
+  quiet: false,
 });
 
 /**
@@ -30,17 +39,20 @@ const BuildContext = createContext<{ play: boolean; pace: number }>({
  */
 export function BuildInView({
   pace = 0.6,
+  quiet = false,
   className,
   children,
 }: {
   pace?: number;
+  /** Skip the blueprints: content rises softly into place instead. */
+  quiet?: boolean;
   className?: string;
   children: React.ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.35 });
+  const inView = useInView(ref, { once: true, amount: quiet ? 0.2 : 0.35 });
   return (
-    <BuildContext.Provider value={{ play: inView, pace }}>
+    <BuildContext.Provider value={{ play: inView, pace, quiet }}>
       <div ref={ref} className={className}>
         {children}
       </div>
@@ -172,21 +184,38 @@ export function BuildReveal({
   children: React.ReactNode;
 }) {
   const reduceMotion = useReducedMotion();
-  const { play, pace } = useContext(BuildContext);
+  const { play, pace, quiet } = useContext(BuildContext);
   const ref = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState('');
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || reduceMotion) return;
+    if (!el || reduceMotion || quiet) return;
     const observer = new ResizeObserver(() =>
       setSize(`${Math.round(el.offsetWidth)} × ${Math.round(el.offsetHeight)}`)
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [reduceMotion]);
+  }, [reduceMotion, quiet]);
 
   if (reduceMotion) return <div className={className}>{children}</div>;
+
+  // Quiet sections: a small rise and fade, staggered by `start`.
+  if (quiet)
+    return (
+      <motion.div
+        className={className}
+        initial={{ opacity: 0, y: 10 }}
+        animate={play ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+        transition={{
+          delay: start * 0.6,
+          duration: 0.5,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+      >
+        {children}
+      </motion.div>
+    );
 
   return (
     <div ref={ref} className={cn('relative', className)}>

@@ -6,6 +6,7 @@ import {
   RENDER_AT,
   useBuild,
 } from '@/components/ui/blueprint';
+import { InkIn } from '@/components/ui/ink';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { stack, type TechItem } from '@/lib/tech';
 import { cn } from '@/utils/cn';
@@ -78,11 +79,9 @@ export default function Tools() {
       className="flex w-full max-w-3xl flex-col items-center gap-10"
       aria-label="Tools"
     >
-      <BuildInView>
-        <BuildReveal start={0} radius={6}>
-          <SectionHeading title="Tools I reach for" />
-        </BuildReveal>
-      </BuildInView>
+      <InkIn>
+        <SectionHeading title="Tools I reach for" />
+      </InkIn>
 
       <div
         className="flex w-full flex-col items-center gap-[4.75rem] pb-16"

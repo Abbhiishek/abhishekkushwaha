@@ -220,7 +220,7 @@ export default function Hero() {
 
       <BuildReveal start={TEXT_START + 0.7} radius={4}>
         <p className="text-sm text-zinc-800 dark:text-zinc-200">
-          Based in Kolkata. Open to senior AI and product engineering roles.
+          Based in Kolkata.
         </p>
       </BuildReveal>
     </section>

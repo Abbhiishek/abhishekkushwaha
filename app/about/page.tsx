@@ -1,6 +1,7 @@
 import { AnimatedPage } from '@/components/AnimatedList';
 import ContactCTA from '@/components/home/ContactCTA';
 import { BuildInView, BuildReveal } from '@/components/ui/blueprint';
+import { InkIn } from '@/components/ui/ink';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { getBlogPostBySlug } from '@/lib/blogs';
 import { getBooksByStatus } from '@/lib/bookshelf';
@@ -62,7 +63,7 @@ const path = [
   {
     when: '2024',
     title: 'Co-founding HyrecruitAI as CTO',
-    body: 'An AI interviewer: voice agents, LLM evaluation and search, running real interviews.',
+    body: 'A hiring platform for companies: AI resume screening, voice and video interviews, and evaluation.',
   },
 ];
 
@@ -293,11 +294,11 @@ function Band({
   children: React.ReactNode;
 }) {
   return (
-    <BuildInView className="w-full">
+    <BuildInView quiet className="w-full">
       <section className="flex w-full flex-col items-center gap-10">
-        <BuildReveal start={0} radius={6}>
+        <InkIn>
           <SectionHeading title={title} intro={intro} />
-        </BuildReveal>
+        </InkIn>
         {children}
       </section>
     </BuildInView>

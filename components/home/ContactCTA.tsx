@@ -6,6 +6,7 @@ import {
   RENDER_AT,
   useBuild,
 } from '@/components/ui/blueprint';
+import { InkIn } from '@/components/ui/ink';
 import { links } from '@/lib/links';
 import { adlam_display } from '@/utils/font';
 import { cn } from '@/utils/cn';
@@ -25,12 +26,12 @@ const socials: { name: string; label: string; bg: string }[] = [
 
 export default function ContactCTA() {
   return (
-    <BuildInView className="w-full max-w-2xl">
+    <BuildInView quiet className="w-full max-w-2xl">
       <section
         className="flex w-full flex-col items-center gap-8 pb-8"
         aria-label="Contact"
       >
-        <BuildReveal start={0} radius={8}>
+        <InkIn>
           <div className="flex flex-col items-center gap-4 text-center">
             <h2
               className={cn(
@@ -48,7 +49,7 @@ export default function ContactCTA() {
               it.
             </p>
           </div>
-        </BuildReveal>
+        </InkIn>
 
         <EmailRow />
 

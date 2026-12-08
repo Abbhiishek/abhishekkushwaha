@@ -1,6 +1,7 @@
 'use client';
 
 import { BuildInView, BuildReveal } from '@/components/ui/blueprint';
+import { InkIn } from '@/components/ui/ink';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { cn } from '@/utils/cn';
 import { adlam_display } from '@/utils/font';
@@ -80,14 +81,14 @@ export default function Craft() {
   };
 
   return (
-    <BuildInView className="w-full max-w-3xl">
+    <BuildInView quiet className="w-full max-w-3xl">
       <section
         className="flex w-full flex-col items-center gap-10"
         aria-label="Craft"
       >
-        <BuildReveal start={0} radius={6}>
+        <InkIn>
           <SectionHeading title="What I build" />
-        </BuildReveal>
+        </InkIn>
 
         <BuildReveal start={0.12} radius={999}>
           <div
