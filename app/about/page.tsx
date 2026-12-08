@@ -42,7 +42,7 @@ const now: { lead: string; mark: string; icon: LucideIcon; tail: string }[] = [
   },
 ];
 
-// A real sequence, so it reads as a path. Community work is part of the story.
+// A real sequence, so it reads as a path.
 const path = [
   {
     when: 'School',
@@ -50,19 +50,14 @@ const path = [
     body: 'Class 10. I got hooked on code that talks back to people and never got unhooked.',
   },
   {
-    when: '2022',
-    title: 'Teaching Python at Scaler',
-    body: 'Tutorials for people moving past the basics. Explaining things made me understand them.',
-  },
-  {
-    when: '2022 to 2023',
-    title: 'Leading GDSC at JIS University',
-    body: 'A 400+ developer community: workshops, hackathons and first open-source pull requests.',
-  },
-  {
     when: '2024',
     title: 'Co-founding HyrecruitAI as CTO',
     body: 'A hiring platform for companies: AI resume screening, voice and video interviews, and evaluation.',
+  },
+  {
+    when: '2026',
+    title: 'Joining Spreetail',
+    body: 'Automations for the customer experience team that drive EBITDA wins and cut manual work.',
   },
 ];
 
@@ -78,7 +73,7 @@ const principles = [
   },
   {
     title: 'Write it down.',
-    body: 'Teaching 400 students taught me to explain as I build. Every system I ship comes with its notes.',
+    body: 'I explain as I build. Every system I ship comes with notes someone else can follow.',
   },
 ];
 

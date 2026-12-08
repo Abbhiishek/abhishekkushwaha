@@ -29,6 +29,7 @@ import {
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { workExperiences } from '@/lib/work';
 
 // What companies used, end to end.
 const toolkit: { icon: LucideIcon; title: string; body: string }[] = [
@@ -40,13 +41,8 @@ const toolkit: { icon: LucideIcon; title: string; body: string }[] = [
   { icon: BadgeCheck, title: 'Reports and shortlists', body: 'A report for every candidate and a ranked shortlist, ready for the hiring call.' },
 ];
 
-// Published outcomes from my time as CTO.
-const proof = [
-  { from: 2, to: 15, suffix: '', before: '2 → ', label: 'engineers on the team', note: 'hired and led' },
-  { from: 0, to: 58, suffix: '%', label: 'less spent on LLM calls', note: 'two-layer semantic cache' },
-  { from: 34, to: 71, suffix: '%', before: '34 → ', label: 'of interviews completed', note: 'after voice shipped' },
-  { from: 34, to: 81, suffix: '%', before: '34 → ', label: 'top-10 match precision', note: 'embeddings plus a reranker' },
-];
+// Published outcomes from my time as CTO (shared with /work).
+const proof = workExperiences.find((w) => w.company === 'HyrecruitAI')?.proof ?? [];
 
 // The platform in one picture: find, interview, judge, all inside a tenant,
 // with the cache under every model call.
@@ -151,7 +147,7 @@ export default function HyrecruitAIPage({ project }: { project: Project }) {
                 </dt>
                 <dd
                   className={cn(
-                    'whitespace-nowrap text-4xl tracking-tight text-zinc-900 sm:text-5xl dark:text-white',
+                    'whitespace-nowrap text-[2rem] tracking-tight text-zinc-900 sm:text-5xl dark:text-white',
                     display
                   )}
                 >

@@ -12,8 +12,6 @@ These days I lead engineering at [HyrecruitAI](https://hyrecruitai.com), where w
 
 I write at [/blog](/blog) about the unglamorous side of shipping AI: guardrails, embeddings precision, voice pipelines, prompt versioning, and the production decisions that nobody puts on conference slides. The site exists because the work deserved a home outside of Notion docs and PR descriptions.
 
-Before AI products, I built developer tools and ran communities. I led a Google Developer Student Club, organized workshops and hackathons, mentored 400+ students at JIS University, and wrote Python tutorials for [Scaler](https://www.scaler.com/topics/author/abhishek-kushwaha/). That community work shaped how I write code now — I document like I am teaching the next person, because at some point I will be.
-
 I code primarily in TypeScript and Python, dip into Go for systems work, and have been learning Rust on the side. I prefer products that respect the user's time and infrastructure that respects the on-call engineer's sleep.
 
 Outside the editor: sci-fi, books I keep re-reading instead of finishing the new ones, bad cricket, and the occasional long PC game when I want a story I cannot skim through.

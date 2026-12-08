@@ -103,7 +103,6 @@ export const proofRails = {
     ],
     authority: [
         { label: "Writing", value: "20+ posts", note: "Voice agents, LLM evals, semantic caching" },
-        { label: "Community", value: "400+ devs", note: "GDSC Lead, GitHub Campus Expert" },
         { label: "Talks", value: "AI agents", note: "Practitioner talks for engineers" },
     ],
 }
