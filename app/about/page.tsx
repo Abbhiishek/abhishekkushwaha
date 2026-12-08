@@ -3,7 +3,6 @@ import ContactCTA from '@/components/home/ContactCTA';
 import { BuildInView, BuildReveal } from '@/components/ui/blueprint';
 import { InkIn } from '@/components/ui/ink';
 import { SectionHeading } from '@/components/ui/section-heading';
-import { getBlogPostBySlug } from '@/lib/blogs';
 import { getBooksByStatus } from '@/lib/bookshelf';
 import { pageSocialMetadata } from '@/lib/og-metadata';
 import { profileImagePath } from '@/lib/site';
@@ -67,22 +66,19 @@ const path = [
   },
 ];
 
-// Opinions, each backed by the write-up that shows it in practice.
+// Opinions about how I build.
 const principles = [
   {
     title: 'Measure before you prompt.',
     body: 'I build the eval set before tuning anything, so every change gets a score instead of a feeling.',
-    slug: 'llm-evaluation-engine',
   },
   {
     title: 'Latency is a feature.',
     body: 'In a voice call, a one-second pause reads as a broken product. I budget milliseconds like money.',
-    slug: 'voice-agent-ai-interviews',
   },
   {
     title: 'Write it down.',
     body: 'Teaching 400 students taught me to explain as I build. Every system I ship comes with its notes.',
-    slug: 'semantic-caching-llm-responses',
   },
 ];
 
@@ -218,7 +214,6 @@ export default function About() {
         <Band title="How I work">
           <ul className="grid w-full max-w-5xl grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-3">
             {principles.map((p, i) => {
-              const post = getBlogPostBySlug(p.slug);
               return (
                 <li key={p.title}>
                   <BuildReveal start={0.1 + i * 0.1} radius={8}>
@@ -234,21 +229,6 @@ export default function About() {
                       <p className="max-w-xs text-balance text-zinc-700 dark:text-zinc-300">
                         {p.body}
                       </p>
-                      {post && (
-                        <Link
-                          href={`/blog/${p.slug}`}
-                          data-cuelume-hover="tick"
-                          className="group max-w-xs text-balance text-sm font-medium text-marker-ink underline-offset-4 hover:underline dark:text-marker"
-                        >
-                          {post.title}
-                          {/* Inline so it trails the last word, even when the title wraps. */}
-                          <ArrowUpRight
-                            aria-hidden
-                            size={14}
-                            className="ml-1 inline-block align-[-0.15em] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                          />
-                        </Link>
-                      )}
                     </div>
                   </BuildReveal>
                 </li>

@@ -1,12 +1,16 @@
+import { KeepReading } from "@/components/blog/KeepReading"
+import { PostBody } from "@/components/blog/PostBody"
+import ContactCTA from "@/components/home/ContactCTA"
+import { display } from "@/components/projects/frames"
+import { BackLink } from "@/components/projects/kit"
+import { BuildInView, BuildReveal } from "@/components/ui/blueprint"
 import { AnimatedPage } from "@/components/AnimatedList"
-import BlogCTA from "@/components/blog/BlogCTA"
-import { SectionHeading } from "@/components/ui/section-heading"
-import { getAllBlogPosts, getBlogPostBySlug } from "@/lib/blogs"
+import { cn } from "@/utils/cn"
+import { getAllBlogPosts, getBlogPostBySlug, getRelatedBlogPosts } from "@/lib/blogs"
 import { blogSocialMetadata } from "@/lib/og-metadata"
-import { ArrowLeft, Calendar, Clock } from "lucide-react"
 import { Metadata } from "next"
-import Link from "next/link"
-import { notFound } from "next/navigation"
+import { notFound, permanentRedirect } from "next/navigation"
+import { removedPostSlugs } from "@/lib/removed-posts"
 
 interface Props {
     params: Promise<{ slug: string }>
@@ -35,65 +39,61 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPost({ params }: Props) {
     const { slug } = await params
+    if (removedPostSlugs.has(slug)) permanentRedirect("/blog")
     const post = getBlogPostBySlug(slug)
 
     if (!post) notFound()
 
+    const date = new Date(post.date).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+    })
+
     return (
-        <AnimatedPage className="w-full flex flex-col items-center text-center gap-10 mb-24 mt-16 lg:mt-10 max-w-[92rem] mx-auto px-2 lg:px-4">
-            <header className="flex flex-col items-center gap-6 w-full max-w-4xl mx-auto">
-                <Link
-                    href="/blog"
-                    className="inline-flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors w-fit"
-                >
-                    <ArrowLeft size={14} />
-                    Back to writing
-                </Link>
+        <AnimatedPage className="relative flex w-full flex-col items-center px-4 pb-20 pt-10 text-center lg:px-8 lg:pt-0">
+            <BuildInView className="flex min-h-[calc(55svh-5rem)] w-full max-w-4xl flex-col items-center justify-center gap-6">
+                <BuildReveal start={0} radius={6}>
+                    <BackLink href="/blog" label="All notes" />
+                </BuildReveal>
+                <BuildReveal start={0.05} radius={12}>
+                    <h1
+                        className={cn(
+                            "text-balance text-[clamp(2.2rem,6vw,4rem)] leading-[1.05] tracking-tight text-zinc-900 dark:text-white",
+                            display
+                        )}
+                    >
+                        {post.title}
+                    </h1>
+                </BuildReveal>
+                {post.description && (
+                    <BuildReveal start={0.15} radius={6} className="max-w-2xl">
+                        <p className="text-balance text-lg text-zinc-800 dark:text-zinc-200">
+                            {post.description}
+                        </p>
+                    </BuildReveal>
+                )}
+                <BuildReveal start={0.25} radius={6}>
+                    <p className="flex gap-4 text-sm text-zinc-600 dark:text-zinc-400">
+                        <span>{date}</span>
+                        <span>{post.readingTime} min read</span>
+                    </p>
+                </BuildReveal>
+            </BuildInView>
 
-                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-zinc-600 dark:text-zinc-400">
-                    <span className="inline-flex items-center gap-1.5">
-                        <Calendar size={12} />
-                        {new Date(post.date).toLocaleDateString("en-US", {
-                            month: "long",
-                            day: "numeric",
-                            year: "numeric",
-                        })}
-                    </span>
-                    <span>/</span>
-                    <span className="inline-flex items-center gap-1.5">
-                        <Clock size={12} />
-                        {post.readingTime} min read
-                    </span>
-                </div>
-
-                <SectionHeading
-                    as="h1"
-                    title={post.title}
-                    intro={post.description || undefined}
-                />
-            </header>
-
-            <article className="w-full">
-                <div
-                    className="blog-prose prose prose-lg prose-zinc dark:prose-invert mx-auto w-full max-w-[68ch] text-left"
-                    dangerouslySetInnerHTML={{ __html: post.html }}
-                />
+            {/* A paper sheet to read on: long text doesn't survive the painting. */}
+            <article className="mt-6 w-full max-w-4xl rounded-[2rem] bg-scene-cloud/95 px-4 py-10 shadow-2xl shadow-black/10 ring-1 ring-black/5 backdrop-blur-sm sm:px-10 sm:py-14 max-sm:-mx-1 dark:bg-scene-dusk/95 dark:ring-white/10">
+                <PostBody html={post.html} />
             </article>
 
-            <BlogCTA />
+            <div className="mt-28 flex w-full justify-center">
+                <KeepReading {...getRelatedBlogPosts(post.slug)} />
+            </div>
 
-            <footer className="flex flex-col items-center gap-4 pt-10 w-full max-w-2xl mx-auto border-t border-zinc-900/10 dark:border-white/10">
-                <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed max-w-2xl">
-                    Found something useful or wrong? I&apos;d rather hear about it than not.{" "}
-                    <a
-                        href="mailto:abhishekkushwaha1479@gmail.com"
-                        className="text-brand-ember dark:text-brand-peach hover:underline underline-offset-4"
-                    >
-                        abhishekkushwaha1479@gmail.com
-                    </a>
-                    .
-                </p>
-            </footer>
+            <div className="mt-28 flex w-full justify-center">
+                <ContactCTA />
+            </div>
         </AnimatedPage>
     )
 }

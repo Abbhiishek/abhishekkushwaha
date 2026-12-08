@@ -15,7 +15,6 @@ import { CountUp } from '@/components/projects/scenes/CountUp';
 import { HiringPipeline } from '@/components/projects/scenes/HiringPipeline';
 import { InterviewTurn } from '@/components/projects/scenes/InterviewTurn';
 import { BuildInView, BuildReveal } from '@/components/ui/blueprint';
-import { getBlogPostBySlug } from '@/lib/blogs';
 import type { Project } from '@/lib/types';
 import { cn } from '@/utils/cn';
 import {
@@ -50,37 +49,32 @@ const proof = [
 ];
 
 // The platform in one picture: find, interview, judge, all inside a tenant,
-// with the cache under every model call. Each box links to its write-up.
+// with the cache under every model call.
 const flow = [
   {
     name: 'Find',
     system: 'Talent search',
     body: 'Hard eligibility rules first, then hybrid retrieval and evidence-based ranking.',
-    slug: 'flash-talent-search-scale',
   },
   {
     name: 'Interview',
     system: 'Real-time voice agent',
     body: 'Turn-taking, barge-in and a latency budget for every stage of a reply.',
-    slug: 'voice-agent-ai-interviews',
   },
   {
     name: 'Judge',
     system: 'Evaluation engine',
     body: 'Versioned rubrics, layered graders calibrated against people, fairness checks.',
-    slug: 'llm-evaluation-engine',
   },
 ];
 const under = [
   {
     system: 'Semantic cache',
     body: 'Reuse answers without ever crossing contexts.',
-    slug: 'semantic-caching-llm-responses',
   },
   {
     system: 'Hybrid search',
     body: 'Keyword and vector retrieval fused, then debugged.',
-    slug: 'hybrid-search-azure-ai-search',
   },
 ];
 
@@ -244,8 +238,8 @@ export default function HyrecruitAIPage({ project }: { project: Project }) {
             </span>
             <ol className="grid grid-cols-1 gap-3 md:grid-cols-3">
               {flow.map((f, i) => (
-                <li key={f.slug} className="relative">
-                  <SystemLink {...f} />
+                <li key={f.system} className="relative">
+                  <SystemBox {...f} />
                   {i < flow.length - 1 && (
                     <span
                       aria-hidden
@@ -259,17 +253,9 @@ export default function HyrecruitAIPage({ project }: { project: Project }) {
             </ol>
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {under.map((u) => (
-                <SystemLink key={u.slug} {...u} quiet />
+                <SystemBox key={u.system} {...u} quiet />
               ))}
             </div>
-            <p className="mt-5 text-sm text-zinc-700 dark:text-zinc-300">
-              <Link
-                href="/blog/nextjs-multi-tenant-saas"
-                className="font-medium text-marker-ink underline-offset-4 hover:underline dark:text-marker"
-              >
-                How the tenant boundary is carried through every request
-              </Link>
-            </p>
           </div>
         </BuildReveal>
       </Band>
@@ -313,30 +299,24 @@ export default function HyrecruitAIPage({ project }: { project: Project }) {
   );
 }
 
-function SystemLink({
+function SystemBox({
   name,
   system,
   body,
-  slug,
   quiet = false,
 }: {
   name?: string;
   system: string;
   body: string;
-  slug: string;
   quiet?: boolean;
 }) {
-  const post = getBlogPostBySlug(slug);
   return (
-    <Link
-      href={`/blog/${slug}`}
-      data-cuelume-hover="tick"
-      title={post?.title}
+    <div
       className={cn(
-        'group flex h-full flex-col items-center gap-1.5 rounded-2xl px-4 py-5 text-center transition-colors',
+        'flex h-full flex-col items-center gap-1.5 rounded-2xl px-4 py-5 text-center',
         quiet
-          ? 'ring-1 ring-zinc-900/15 hover:ring-zinc-900/40 dark:ring-white/15 dark:hover:ring-white/40'
-          : 'bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-scene-cloud dark:text-zinc-900 dark:hover:bg-white'
+          ? 'ring-1 ring-zinc-900/15 dark:ring-white/15'
+          : 'bg-zinc-900 text-white dark:bg-scene-cloud dark:text-zinc-900'
       )}
     >
       {name && (
@@ -351,11 +331,6 @@ function SystemLink({
         )}
       >
         {system}
-        <ArrowUpRight
-          aria-hidden
-          size={14}
-          className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-        />
       </span>
       <span
         className={cn(
@@ -367,6 +342,6 @@ function SystemLink({
       >
         {body}
       </span>
-    </Link>
+    </div>
   );
 }

@@ -47,13 +47,13 @@
 .blog-prose {
     --tw-prose-body: rgb(63 63 70);
     --tw-prose-headings: rgb(24 24 27);
-    --tw-prose-links: rgb(219 39 119);
+    --tw-prose-links: rgb(70 102 60);
     --tw-prose-bold: rgb(24 24 27);
     --tw-prose-counters: rgb(113 113 122);
-    --tw-prose-bullets: rgb(251 146 60);
+    --tw-prose-bullets: rgb(70 102 60);
     --tw-prose-hr: rgb(228 228 231);
     --tw-prose-quotes: rgb(63 63 70);
-    --tw-prose-quote-borders: rgb(251 146 60);
+    --tw-prose-quote-borders: rgb(70 102 60);
     --tw-prose-captions: rgb(113 113 122);
     --tw-prose-code: rgb(24 24 27);
     --tw-prose-pre-code: rgb(244 244 245);
@@ -65,13 +65,13 @@
 .dark .blog-prose {
     --tw-prose-body: rgb(212 212 216);
     --tw-prose-headings: rgb(250 250 250);
-    --tw-prose-links: rgb(253 186 116);
+    --tw-prose-links: rgb(188 214 160);
     --tw-prose-bold: rgb(250 250 250);
     --tw-prose-counters: rgb(161 161 170);
-    --tw-prose-bullets: rgb(253 186 116);
+    --tw-prose-bullets: rgb(188 214 160);
     --tw-prose-hr: rgb(39 39 42);
     --tw-prose-quotes: rgb(212 212 216);
-    --tw-prose-quote-borders: rgb(253 186 116);
+    --tw-prose-quote-borders: rgb(188 214 160);
     --tw-prose-captions: rgb(161 161 170);
     --tw-prose-code: rgb(250 250 250);
     --tw-prose-pre-code: rgb(244 244 245);
@@ -109,7 +109,7 @@
     left: 0;
     width: 4rem;
     height: 1px;
-    background: linear-gradient(90deg, rgb(236 72 153), rgb(251 146 60));
+    background: rgb(188 214 160);
 }
 
 .blog-prose :where(h3):not(:where([class~="not-prose"] *)) {

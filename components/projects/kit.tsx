@@ -37,15 +37,21 @@ export function ProjectPage({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function BackLink() {
+export function BackLink({
+  href = '/project',
+  label = 'All projects',
+}: {
+  href?: string;
+  label?: string;
+}) {
   return (
     <Link
-      href="/project"
+      href={href}
       data-cuelume-hover="tick"
       className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-700 transition-colors hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white"
     >
       <ArrowLeft aria-hidden size={14} />
-      All projects
+      {label}
     </Link>
   );
 }

@@ -44,7 +44,6 @@ export const projects: Project[] = [
         image: "/vaaniflow.png",
         githubUrl: "https://github.com/Abbhiishek/vaaniflow",
         liveUrl: "https://vaaniflow.vercel.app/",
-        postSlug: "vaaniflow-open-source-dictation-windows",
     },
     {
         slug: "hyrecruitai",
