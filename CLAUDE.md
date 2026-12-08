@@ -2,64 +2,86 @@
 
 ## Project Overview
 
-Personal portfolio website for Abhishek Kushwaha (https://abhishekkushwaha.me). Showcases projects, blog posts, work experience, education, and social links with smooth animations and dark mode support.
+Personal portfolio for Abhishek Kushwaha, positioned as an **AI product engineer building real-time intelligent systems** (voice agents, LLM evaluation, guardrails, semantic caching, search, multi-tenant SaaS). HyrecruitAI is one proof point, not the whole identity — see `docs/superpowers/specs/2026-05-27-portfolio-ai-systems-lab-design.md` for the design direction.
 
 ## Tech Stack
 
-- **Framework:** Next.js 14 (App Router) with React 18 and TypeScript 5
-- **Styling:** Tailwind CSS 3.4 with custom color palette (navy-blue, brand colors)
-- **Animations:** Framer Motion 11
-- **Navigation:** kbar command palette with keyboard shortcuts
-- **Theme:** next-themes (dark/light mode, class-based)
-- **Content:** Markdown files in `content/` rendered with showdown
-- **Blog:** Fetched from Dev.to API via Axios
-- **Package Manager:** Bun (bun.lockb present)
+- **Framework:** Next.js 16 (App Router), React 19, TypeScript 5
+- **Alt runtime:** [vinext](https://www.npmjs.com/package/vinext) (Vite-based Next.js) deployed to **Cloudflare Workers** (`vite.config.ts`, `wrangler.jsonc`, `worker/index.ts`)
+- **Styling:** Tailwind CSS 3.4 + `@tailwindcss/typography`; custom palette (`navy-blue-*`, `neutrals-*`, `brand-dark`) in `tailwind.config.ts`
+- **Animation:** Framer Motion 11 (shared primitives in `components/ui/motion.tsx`)
+- **Navigation:** kbar command palette (`components/CMD.tsx`, actions in `lib/actions.ts`), dock + mobile nav
+- **Theme:** next-themes, class-based dark mode
+- **Sound:** `cuelume` interaction sounds via `components/SoundProvider.tsx`
+- **Content:** Local Markdown in `content/`, parsed with a custom frontmatter parser + showdown (`lib/markdown.ts`)
+- **Package manager:** pnpm (`pnpm-lock.yaml`)
 
 ## Commands
 
 ```bash
-bun dev          # Start dev server (port 3000)
-bun run build    # Production build
-bun run lint     # ESLint check
-bun run prettier # Format code with Prettier
+pnpm dev            # Next.js dev server (port 3000)
+pnpm build          # Next.js production build
+pnpm lint           # ESLint, --max-warnings 0
+pnpm prettier       # Format everything
+pnpm dev:vinext     # vinext dev server (port 3000)
+pnpm build:vinext   # vinext build -> dist/ (used for Cloudflare)
 ```
+
+The preview config in `.claude/launch.json` (`portfolio-dev`) runs `pnpm dev`.
 
 ## Project Structure
 
 ```
-app/             # Next.js App Router pages
-components/      # Shared and page-specific components
-  ui/            # Animation/motion UI components (bento-grid, wobble-card, etc.)
-  home/          # Home page components
-lib/             # Data, types, configs (nav items, links, blog API, kbar actions)
-utils/           # Utilities (cn helper for clsx + tailwind-merge)
-content/         # Markdown content (about.md, work.md, now.md)
-public/          # Static assets (images)
+app/                 # App Router pages + app/api/og (dynamic OG images)
+components/
+  home/              # Home sections: Hero, CaseStudies, SelectedWriting, CurrentFocus, ContactCTA, ...
+  projects/          # Per-project detail layouts + ProjectDetailDispatch
+  blog/              # Blog CTA
+  ui/                # Motion/visual primitives (bento-grid, wobble-card, noise, ...)
+lib/                 # Data + loaders (projects, case studies, work, tech, bookshelf, links, nav, blogs, OG)
+content/             # Markdown: about.md, work.md, now.md, blog/*.md
+content/editorial/   # Editorial notes (blog-ledger.md) — NOT published
+docs/                # Design specs
+worker/              # Cloudflare Worker entry (vinext handler + Cloudflare Images)
+utils/               # cn() helper, fonts
+public/              # Static assets
 ```
+
+## Content Model
+
+- **Dual content loader — keep in sync.** Code imports `@/lib/content`. Under Next.js it resolves to `lib/content.ts` (reads from disk via `node:fs`). Under vinext, `vite.config.ts` aliases it to `lib/content.vite.ts` (bundles Markdown with `import.meta.glob`, since Workers have no filesystem). Any change to the loader API must be made in both files.
+- **Blog posts** live in `content/blog/<slug>.md`; the filename is the URL slug. Frontmatter is parsed line-by-line as flat `key: value` strings:
+  ```yaml
+  ---
+  title: '...'
+  description: '...'
+  date: 'YYYY-MM-DD'
+  tags: llm, evaluation, ai-engineering   # comma-separated, not a YAML list
+  coverImage: /me.webp                    # defaults to /me.webp
+  featured: true                          # shows on the home page
+  ---
+  ```
+- **Before writing or rewriting a blog post**, read `content/editorial/blog-ledger.md`: each article has a recorded thesis and overlap boundary, and new posts must stay distinct. Update the ledger with any new post.
+- **Projects** are defined in `lib/project.ts` (`Project` type in `lib/types.ts`), with long-form detail in `lib/project-details.ts`. The `layout` field picks the detail page component in `components/projects/ProjectDetailDispatch.tsx` (`product`, `developer-ref`, `editorial`, `terminal`, `utility-product`).
+- **Home case studies:** `lib/case-studies.ts`. **Work:** `lib/work.ts`. **Tech/gadgets:** `lib/tech.ts`. **Bookshelf:** `lib/bookshelf.ts`. **Talks:** inline in `app/talks/page.tsx`.
+- `app/blog/[slug]` and `app/project/[slug]` are statically generated via `generateStaticParams`.
+
+## Pages
+
+`/` home · `/about` · `/project` + `/project/[slug]` · `/blog` + `/blog/[slug]` · `/work` · `/education` · `/tech` · `/talks` · `/bookshelf` · `/links` · `/api/og` (OG image route; use `lib/og-metadata.ts` helpers like `pageSocialMetadata` for page metadata).
 
 ## Code Conventions
 
-- **Components:** PascalCase filenames and exports
-- **Utilities/functions:** camelCase
-- **Path alias:** `@/*` maps to project root
-- **Styling:** Tailwind CSS only (no CSS modules); dark mode via `dark:` prefix
-- **React patterns:** Server components by default; `"use client"` only for interactive components
-- **Commits:** Conventional commits enforced via commitlint (feat, fix, docs, etc.), max 100 char header, lowercase scope
-- **Pre-commit hook:** Runs `bun lint` via Husky
-- **Formatting:** Prettier with ES5 trailing commas, 2-space indent, single quotes, semicolons
+- **Components:** PascalCase filenames and exports; utilities camelCase
+- **Path alias:** `@/*` maps to the project root
+- **Styling:** Tailwind only (no CSS modules); dark mode via `dark:`
+- **React:** Server components by default; `"use client"` only where interactivity is needed
+- **Sound:** interactive elements get sounds automatically. Add `data-cuelume-silent` to opt a subtree out, `data-sound-density="dense"` for quieter hover sounds.
+- **Formatting:** Prettier — ES5 trailing commas, 2-space indent, single quotes, semicolons (older files use double quotes / no semicolons; don't reformat unrelated code)
+- **Commits:** Conventional commits per `commitlint.config.cjs` (lowercase type/scope, header ≤ 100 chars, no trailing period). Note: no Husky hooks are currently installed (`.husky/` only has the `_` folder), so lint/commitlint are not enforced automatically — run `pnpm lint` before committing.
 
-## Key Pages
+## Deployment Notes
 
-- `/` — Bento grid hero with profile and flip-role animation
-- `/about` — Markdown content + photo layout grid
-- `/blog` — Dev.to posts (fetched from API, 3-column grid)
-- `/project` — 8 projects displayed as wobble cards
-- `/work` — Work experience from markdown
-- `/education` — Education timeline
-- `/links` — Social media links with icons
-- `/tech`, `/talks` — In progress
-
-## External APIs
-
-- **Dev.to:** Blog posts fetched from `https://dev.to/api/articles?username=abbhiishek`
-- **Remote images:** All hosts allowed in next.config.mjs
+- `lib/site.ts` hardcodes the production URL used for `metadataBase` and OG links (`getSiteUrl()`); keep it in sync with the real domain.
+- Remote images: all HTTPS hosts allowed (`next.config.mjs`).
+- Generated dirs (`.next/`, `dist/`, `.wrangler/`, `.vinext/`) are gitignored — don't commit them.
