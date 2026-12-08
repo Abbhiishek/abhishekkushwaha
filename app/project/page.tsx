@@ -7,6 +7,7 @@ import { SectionHeading } from '@/components/ui/section-heading';
 import { pageSocialMetadata } from '@/lib/og-metadata';
 import { projects } from '@/lib/project';
 import type { Project } from '@/lib/types';
+import { cn } from '@/utils/cn';
 import { ArrowUpRight } from 'lucide-react';
 import { Metadata } from 'next';
 import Image from 'next/image';
