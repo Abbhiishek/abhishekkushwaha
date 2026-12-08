@@ -3,6 +3,7 @@ import { SectionHeading } from "@/components/ui/section-heading"
 import { pageSocialMetadata } from "@/lib/og-metadata"
 import { workExperiences, type WorkExperience } from "@/lib/work"
 import { cn } from "@/utils/cn"
+import { Briefcase } from "lucide-react"
 import { Metadata } from "next"
 import Image from "next/image"
 
@@ -43,13 +44,17 @@ function WorkCard({ work }: { work: WorkExperience }) {
     return (
         <article className="flex flex-col items-center text-center gap-4 p-6 rounded-xl ring-1 ring-zinc-900/10 dark:ring-white/10 hover:ring-zinc-900/20 dark:hover:ring-white/20 transition-colors">
             <div className="shrink-0 w-12 h-12 rounded-lg overflow-hidden flex items-center justify-center ring-1 ring-zinc-900/10 dark:ring-white/10">
-                <Image
-                    src={work.logo}
-                    alt={work.company}
-                    width={48}
-                    height={48}
-                    className="w-full h-full object-contain p-1"
-                />
+                {work.logo ? (
+                    <Image
+                        src={work.logo}
+                        alt={work.company}
+                        width={48}
+                        height={48}
+                        className="w-full h-full object-contain p-1"
+                    />
+                ) : (
+                    <Briefcase aria-label={work.company} size={20} className="text-marker-ink dark:text-marker" />
+                )}
             </div>
 
             <div className="flex flex-col items-center gap-3 w-full min-w-0">
@@ -71,8 +76,12 @@ function WorkCard({ work }: { work: WorkExperience }) {
                     <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">{work.role}</p>
                     <div className="flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs text-zinc-600 dark:text-zinc-400">
                         <span>{work.duration}</span>
-                        <span>·</span>
-                        <span>{work.location}</span>
+                        {work.location && (
+                            <>
+                                <span>·</span>
+                                <span>{work.location}</span>
+                            </>
+                        )}
                     </div>
                 </header>
 

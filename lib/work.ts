@@ -1,10 +1,11 @@
 export interface WorkExperience {
     company: string
-    logo: string
+    /** Optional: entries without one get a neutral briefcase tile. */
+    logo?: string
     role: string
     type: "Full-time" | "Internship" | "Contract" | "Freelance" | "Volunteer"
     duration: string
-    location: string
+    location?: string
     url?: string
     description: string[]
     owned?: string[]
@@ -15,15 +16,25 @@ export interface WorkExperience {
 
 export const workExperiences: WorkExperience[] = [
     {
+        company: "Spreetail",
+        role: "Software Development Engineer 2",
+        type: "Full-time",
+        duration: "Present",
+        url: "https://www.spreetail.com",
+        description: [
+            "Building software at Spreetail, an e-commerce company that sells across the major online marketplaces.",
+        ],
+    },
+    {
         company: "HyrecruitAI",
         logo: "/logos/hyrecruitai_logo.jpg",
         role: "CTO & Co-founder",
         type: "Full-time",
-        duration: "2024 - Present",
+        duration: "2024",
         location: "India · Remote",
         url: "https://hyrecruitai.com",
         description: [
-            "Leading engineering for an AI-powered interview platform. The job covers the whole stack — voice pipelines, LLM evaluation, multi-tenant SaaS, billing, and the team that ships it all.",
+            "Co-founded the company and led engineering for its AI-powered interview platform. The job covered the whole stack — voice pipelines, LLM evaluation, multi-tenant SaaS, billing, and the team that shipped it all.",
         ],
         owned: [
             "Entire engineering org and the technical roadmap",
