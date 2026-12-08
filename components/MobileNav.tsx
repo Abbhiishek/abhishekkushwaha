@@ -79,7 +79,10 @@ export default function MobileNavBar({ path }: { path: string }) {
                     )}
                 </div>
             )}
-            <div className="grid w-full grid-cols-7 items-center gap-1 rounded-2xl bg-white/85 px-2 py-2 shadow-lg ring-1 ring-brand-purple/20 backdrop-blur-xl dark:bg-zinc-900/85">
+            <div
+                className="grid w-full items-center gap-1 rounded-2xl bg-white/85 px-2 py-2 shadow-lg ring-1 ring-brand-purple/20 backdrop-blur-xl dark:bg-zinc-900/85"
+                style={{ gridTemplateColumns: `repeat(${primaryItems.length + 2}, minmax(0, 1fr))` }}
+            >
                 {primaryItems.map((item) => {
                     const isActive = isRouteActive(path, item.slug);
                     return (

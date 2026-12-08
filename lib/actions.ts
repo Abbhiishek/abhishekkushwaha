@@ -9,8 +9,11 @@ import {
     FiUser,
     FiBriefcase
 } from "react-icons/fi";
+import { DEV_ONLY } from "./nav";
 
-export const actions = [
+const isDev = process.env.NODE_ENV === "development";
+
+const allActions = [
     {
         id: "home",
         name: "Home",
@@ -93,3 +96,6 @@ export const actions = [
         icon: FiBriefcase({ size: "1rem" }),
     },
 ];
+
+// Same rule as the dock: unfinished pages only show in development.
+export const actions = allActions.filter((a) => isDev || !DEV_ONLY.has(`/${a.id}`));

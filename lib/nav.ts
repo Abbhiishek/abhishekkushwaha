@@ -1,7 +1,11 @@
 
 import { BookOpen, BriefcaseBusiness, Code, Flame, Home, Library, MicVocal, Paperclip, PenLine, User } from "lucide-react";
 
-export const NavbarItems = [
+// Pages still being reworked: listed in development, hidden in production.
+export const DEV_ONLY = new Set(["/blog", "/bookshelf", "/tech", "/talks", "/links", "/work"]);
+const isDev = process.env.NODE_ENV === "development";
+
+const allNavbarItems = [
     {
         name: "Home",
         slug: "/",
@@ -48,3 +52,5 @@ export const NavbarItems = [
         icon: BriefcaseBusiness,
     },
 ];
+
+export const NavbarItems = allNavbarItems.filter((item) => isDev || !DEV_ONLY.has(item.slug));
