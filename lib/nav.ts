@@ -1,8 +1,8 @@
 
-import { BookOpen, BriefcaseBusiness, Code, Flame, Home, Library, MicVocal, Paperclip, PenLine, User } from "lucide-react";
+import { BookOpen, BriefcaseBusiness, Code, Flame, Home, PenLine, User } from "lucide-react";
 
 // Pages still being reworked: listed in development, hidden in production.
-export const DEV_ONLY = new Set(["/bookshelf", "/tech", "/talks", "/links"]);
+export const DEV_ONLY = new Set(["/tech"]);
 const isDev = process.env.NODE_ENV === "development";
 
 const allNavbarItems = [
@@ -27,24 +27,9 @@ const allNavbarItems = [
         icon: PenLine,
     },
     {
-        name: "Bookshelf",
-        slug: "/bookshelf",
-        icon: Library,
-    },
-    {
         name: "Tech",
         slug: "/tech",
         icon: Flame,
-    },
-    {
-        name: "Talks",
-        slug: "/talks",
-        icon: MicVocal,
-    },
-    {
-        name: "Links",
-        slug: "/links",
-        icon: Paperclip,
     },
     {
         name: "Work",

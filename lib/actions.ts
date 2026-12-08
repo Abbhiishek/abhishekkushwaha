@@ -1,11 +1,8 @@
 import {
-    FiBook,
     FiBookmark,
     FiCode,
     FiCpu,
     FiHome,
-    FiMic,
-    FiPaperclip,
     FiUser,
     FiBriefcase
 } from "react-icons/fi";
@@ -51,15 +48,6 @@ const allActions = [
         icon: FiBookmark({ size: "1rem" }),
     },
     {
-        id: "bookshelf",
-        name: "Bookshelf",
-        shortcut: ["k"],
-        keywords: "books reading bookshelf library",
-        perform: () => (window.location.pathname = "/bookshelf"),
-        section: "Navigation",
-        icon: FiBook({ size: "1rem" }),
-    },
-    {
         id: "tech",
         name: "Tech",
         shortcut: ["t"],
@@ -67,24 +55,6 @@ const allActions = [
         perform: () => (window.location.pathname = "/tech"),
         section: "Navigation",
         icon: FiCpu({ size: "1rem" }),
-    },
-    {
-        id: "talks",
-        name: "Talks",
-        shortcut: ["m"],
-        keywords: "talks notes field demos speaking ai agents",
-        perform: () => (window.location.pathname = "/talks"),
-        section: "Navigation",
-        icon: FiMic({ size: "1rem" }),
-    },
-    {
-        id: "links",
-        name: "Links",
-        shortcut: ["l"],
-        keywords: "email link discord twitter github",
-        perform: () => (window.location.pathname = "/links"),
-        section: "Navigation",
-        icon: FiPaperclip({ size: "1rem" }),
     },
     {
         id: "work",

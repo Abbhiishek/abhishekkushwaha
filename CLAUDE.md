@@ -65,12 +65,12 @@ public/              # Static assets
 - **Interactive widgets in posts:** a paragraph that is exactly `{{widget:name}}` renders a client component registered in `components/blog/widgets/index.ts` (see `components/blog/PostBody.tsx`). Widgets live in `components/blog/widgets/<folder>/` and share `Frame.tsx`. The "Building Tiffin" series order is `lib/series.ts`. To write a new post, use the project skill `.claude/skills/interactive-blog/` (plan → scaffold widget slots → one agent per post → lead review checklist).
 - Removed posts redirect to `/blog` via `lib/removed-posts.ts`.
 - **Projects** are listed in `lib/project.ts` (`Project` type in `lib/types.ts`; `group` places it on the index: flagship, building, suite, earlier). Every project has its own hand-designed page in `components/projects/pages/<Name>.tsx`, registered by slug in `pages/registry.ts`; there is no shared template. Pages compose small parts from `components/projects/kit.tsx` (server) and `frames.tsx` (client-safe: Window, Phone, marker, Badge), and animated product scenes from `components/projects/scenes/` (driven by `useScene`, which jumps to the finished state under reduced motion). Old slugs that moved are redirected via `movedSlugs` in `lib/project.ts`.
-- **Home case studies:** `lib/case-studies.ts`. **Work:** `lib/work.ts`. **Tech/gadgets:** `lib/tech.ts`. **Bookshelf:** `lib/bookshelf.ts`. **Talks:** inline in `app/talks/page.tsx`.
+- **Home case studies:** `lib/case-studies.ts`. **Work:** `lib/work.ts`. **Tech/gadgets:** `lib/tech.ts`. **Books** (the About page's "currently reading"): `lib/bookshelf.ts`.
 - `app/blog/[slug]` and `app/project/[slug]` are statically generated via `generateStaticParams`.
 
 ## Pages
 
-`/` home · `/about` · `/project` + `/project/[slug]` · `/blog` + `/blog/[slug]` · `/work` · `/education` · `/tech` · `/talks` · `/bookshelf` · `/links` · `/api/og` (OG image route; use `lib/og-metadata.ts` helpers like `pageSocialMetadata` for page metadata).
+`/` home · `/about` · `/project` + `/project/[slug]` · `/blog` + `/blog/[slug]` · `/work` · `/education` · `/tech` · `/api/og` (OG image route; use `lib/og-metadata.ts` helpers like `pageSocialMetadata` for page metadata).
 
 ## Code Conventions
 
