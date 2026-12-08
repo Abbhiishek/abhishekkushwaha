@@ -1,157 +1,155 @@
 import type { Project } from "./types"
 
+/**
+ * Every project, in the order the projects page tells the story. Each one has
+ * its own hand-built page in components/projects/pages/ (see registry.ts).
+ */
 export const projects: Project[] = [
+    {
+        slug: "mockmentor",
+        title: "MockMentor",
+        tagline: "An AI coach that helps you crack your exam.",
+        description:
+            "Original mock tests, answer checks and day-by-day study plans for JEE, NEET, CAT, UPSC and more, right inside ChatGPT. Free for every student.",
+        stack: ["MCP", "ChatGPT apps", "Next.js", "Cloudflare Workers", "Postgres", "Capacitor"],
+        group: "flagship",
+        status: "ongoing",
+        period: "2026",
+        logo: "/projects/mockmentor-logo.png",
+        liveUrl: "https://mockmentor.ai",
+    },
     {
         slug: "nuvyam",
         title: "Nuvyam",
         tagline: "A Windows workspace for running coding agents in parallel.",
         description:
-            "A desktop control center that gives every coding-agent task its own Git branch and worktree, with agent-native terminals, contextual review, reusable Skills and MCP servers, and per-task resource monitoring.",
-        judgment: "Agent workspace - isolated parallel software development",
-        stack: ["Windows", "Git Worktrees", "Agent CLIs", "PTY", "MCP"],
-        image: "/nuvyam-banner.png",
-        accent: "amber",
-        layout: "utility-product",
+            "Every coding-agent task gets its own Git branch and worktree, its own terminal, and its own review, so several agents can work at once without stepping on each other.",
+        stack: ["Windows", "Git worktrees", "Agent CLIs", "PTY", "MCP"],
+        group: "flagship",
         status: "shipped",
         period: "2026",
+        image: "/nuvyam-banner.png",
         liveUrl: "https://nuvyam.com/",
-        featured: true,
     },
     {
         slug: "vaaniflow",
         title: "VaaniFlow",
-        tagline: "System-wide voice dictation for Windows.",
+        tagline: "Hold a key, speak, and your words appear wherever you were typing.",
         description:
-            "An open-source Electron app that turns a global shortcut into voice-to-text anywhere in Windows, with Azure OpenAI Whisper, optional AI cleanup, a personal dictionary, snippets, and local-first history.",
-        judgment: "Desktop productivity - voice to cursor",
-        stack: ["Electron", "JavaScript", "Azure OpenAI", "Whisper", "Windows"],
-        image: "/vaaniflow.png",
-        accent: "sky",
-        layout: "utility-product",
+            "Open-source, system-wide dictation for Windows: chunked Whisper transcription, a personal dictionary, optional AI clean-up, and text injected straight into the app you were already using.",
+        stack: ["Electron", "Azure OpenAI", "Whisper", "Win32", "PowerShell"],
+        group: "flagship",
         status: "shipped",
         period: "2026",
+        image: "/vaaniflow.png",
         githubUrl: "https://github.com/Abbhiishek/vaaniflow",
         liveUrl: "https://vaaniflow.vercel.app/",
-        featured: true,
+        postSlug: "vaaniflow-open-source-dictation-windows",
     },
     {
-        slug: "pdf-kabootr",
-        title: "PDF Tools",
-        tagline: "Private, on-device PDF toolkit for browser workflows.",
+        slug: "hyrecruitai",
+        title: "HyrecruitAI",
+        tagline: "AI interviews that help companies screen and hire, at scale.",
         description:
-            "A local-first PDF workspace for merging, splitting, organizing, compressing, protecting, signing, and converting documents without uploads or accounts.",
-        judgment: "Browser utility - private PDF processing",
-        stack: ["Astro", "React", "PDF tooling", "PWA", "Cloudflare"],
-        image: "/pdf-kabootr.png",
-        accent: "rose",
-        layout: "utility-product",
+            "A hiring platform for companies: AI resume screening, voice and video interviews run by an AI interviewer, live screening, and an evaluation report for every candidate. I co-founded it and led engineering as CTO.",
+        stack: ["WebRTC", "Whisper", "LLMs", "pgvector", "Redis", "Azure AI Search"],
+        group: "flagship",
         status: "shipped",
-        period: "2026",
-        liveUrl: "https://pdf.kabootr.com",
-        featured: true,
+        period: "2024",
+        role: "Co-founder & CTO",
+        logo: "/logos/hyrecruitai_logo.jpg",
+        liveUrl: "https://hyrecruitai.com",
     },
     {
-        slug: "pixel-kabootr",
-        title: "PixelMorph",
-        tagline: "Private image conversion and editing in the browser.",
+        slug: "heymibo",
+        title: "HeyMibo",
+        tagline: "An Android app that helps creators understand and plan their content, with AI.",
         description:
-            "A client-side image converter for PNG, JPG, WebP, GIF, SVG, ICO, and TIFF with resize, compress, crop, adjustments, batch export, and no upload step.",
-        judgment: "Browser utility - image conversion and editing",
-        stack: ["Astro", "Canvas API", "WASM", "PWA", "Cloudflare"],
-        image: "/pixel-kabootr.png",
-        accent: "fuchsia",
-        layout: "utility-product",
-        status: "shipped",
-        period: "2026",
-        liveUrl: "https://pixel.kabootr.com",
-        featured: true,
-    },
-    {
-        slug: "linky-kabootr",
-        title: "Linky",
-        tagline: "Short links, QR codes, and privacy-first analytics.",
-        description:
-            "A link management platform for branded short links, QR codes, edge redirects, targeting, controls, and real-time analytics over clicks, referrers, devices, and UTMs.",
-        judgment: "Edge SaaS - links, QR, analytics",
-        stack: ["Astro", "Cloudflare Workers", "D1", "QR", "Analytics"],
-        image: "/linky-kabootr.png",
-        accent: "indigo",
-        layout: "utility-product",
+            "A companion for content creators: see what is working, keep the whole content journey in one place, and let AI help decide what to make next.",
+        stack: ["Android", "AI"],
+        group: "building",
         status: "ongoing",
         period: "2026",
-        liveUrl: "https://linky.kabootr.com",
-        featured: true,
+    },
+    {
+        slug: "kabootr",
+        title: "Kabootr",
+        tagline: "Private browser tools for PDFs, images and short links.",
+        description:
+            "Three tools that do their work in your browser: PDF Tools and PixelMorph never upload your files, and Linky keeps link analytics free of tracking.",
+        stack: ["Astro", "React", "Canvas", "WASM", "Cloudflare Workers", "D1"],
+        group: "suite",
+        status: "ongoing",
+        period: "2026",
+        image: "/pdf-kabootr.png",
     },
     {
         slug: "devresume",
         title: "DevResume",
         tagline: "Portfolio builder with custom domains for developers.",
         description:
-            "A hosted portfolio platform where developers could create a site, manage resume/projects/blog content, and publish on a subdomain or their own DNS-backed domain.",
-        judgment: "Portfolio SaaS - custom domains, auth, publishing",
+            "A hosted portfolio platform where developers could create a site, manage their resume, projects and posts, and publish on a subdomain or their own domain.",
         stack: ["Next.js", "Prisma", "Postgres", "Clerk", "Vercel DNS"],
-        image: "/devresume.png",
-        accent: "emerald",
-        layout: "product",
+        group: "earlier",
         status: "shipped",
         period: "2023",
+        image: "/devresume.png",
         githubUrl: "https://github.com/Abbhiishek/dresume",
-        featured: true,
     },
     {
         slug: "wiidgets",
         title: "Wiidgets",
         tagline: "API endpoints that render GitHub widgets as SVG.",
         description:
-            "A Next.js endpoint platform for README/profile widgets: banners, repo cards, Buy Me a Coffee cards, themes, and GitHub-data visuals returned as embeddable SVG.",
-        judgment: "API product - SVG endpoints for GitHub profiles",
-        stack: ["Next.js", "SVG", "GitHub API", "Vercel", "Nextra"],
-        image: "/wiidgets.png",
-        accent: "violet",
-        layout: "developer-ref",
+            "README and profile widgets served as SVG from a URL: banners, repo cards and Buy Me a Coffee cards, with themes, built on GitHub data.",
+        stack: ["Next.js", "SVG", "GitHub API", "Vercel"],
+        group: "earlier",
         status: "shipped",
         period: "2023",
+        image: "/wiidgets.png",
         githubUrl: "https://github.com/Abbhiishek/Widgets",
-        featured: true,
-    },
-    {
-        slug: "code-community-music",
-        title: "Code Community Music",
-        tagline: "Developer community platform built with React and Django.",
-        description:
-            "An early full-stack community app where developers could sign in, share projects and ideas, discuss in forums, and run the platform locally with Docker.",
-        judgment: "Community product - React + Django full stack",
-        stack: ["React", "Next.js", "Django", "Postgres", "Docker"],
-        image: "/ccm.png",
-        accent: "sky",
-        layout: "editorial",
-        status: "archived",
-        period: "2022 - 2023",
-        githubUrl: "https://github.com/Abbhiishek/codecommunitymusic",
-        featured: true,
     },
     {
         slug: "todoska",
         title: "Todoska",
         tagline: "Python CLI todo tracker with rich terminal tables.",
         description:
-            "A PyPI-installable todo manager with add, show, update, complete, and delete commands, categories, status tracking, and Rich/Typer-powered terminal output.",
-        judgment: "CLI UX - Python terminal productivity",
+            "A pip-installable todo manager with add, show, update, complete and delete commands, categories, status tracking and Rich-rendered tables.",
         stack: ["Python", "Typer", "Rich", "SQLite", "PyPI"],
-        image: "/todoska.gif",
-        accent: "amber",
-        layout: "terminal",
+        group: "earlier",
         status: "shipped",
         period: "2023",
+        image: "/todoska.gif",
         githubUrl: "https://github.com/Abbhiishek/Todoska",
-        featured: true,
+    },
+    {
+        slug: "code-community-music",
+        title: "Code Community Music",
+        tagline: "A community for developers and musicians, built with React and Django.",
+        description:
+            "Members could sign in, share projects and ideas, and talk in forums, with Docker running the whole stack locally.",
+        stack: ["React", "Next.js", "Django", "Postgres", "Docker"],
+        group: "earlier",
+        status: "archived",
+        period: "2022",
+        image: "/ccm.png",
+        githubUrl: "https://github.com/Abbhiishek/codecommunitymusic",
     },
 ]
 
-export function getFeaturedProjects(): Project[] {
-    return projects.filter((p) => p.featured)
+/** The Kabootr tools used to have pages of their own; they now live on one. */
+export const movedSlugs: Record<string, string> = {
+    "pdf-kabootr": "kabootr#pdf",
+    "pixel-kabootr": "kabootr#pixel",
+    "linky-kabootr": "kabootr#linky",
 }
 
 export function getProjectBySlug(slug: string): Project | undefined {
     return projects.find((p) => p.slug === slug)
+}
+
+/** The project after this one, wrapping round, for "next up". */
+export function getNextProject(slug: string): Project {
+    const i = projects.findIndex((p) => p.slug === slug)
+    return projects[(i + 1) % projects.length]
 }

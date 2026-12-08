@@ -35,7 +35,7 @@ The preview config in `.claude/launch.json` (`portfolio-dev`) runs `pnpm dev`.
 app/                 # App Router pages + app/api/og (dynamic OG images)
 components/
   home/              # Home sections: Hero, CaseStudies, SelectedWriting, CurrentFocus, ContactCTA, ...
-  projects/          # Per-project detail layouts + ProjectDetailDispatch
+  projects/          # kit, frames, scenes/ (animated product UIs), pages/ (one file per project)
   blog/              # Blog CTA
   ui/                # Motion/visual primitives (bento-grid, wobble-card, noise, ...)
 lib/                 # Data + loaders (projects, case studies, work, tech, bookshelf, links, nav, blogs, OG)
@@ -62,7 +62,7 @@ public/              # Static assets
   ---
   ```
 - **Before writing or rewriting a blog post**, read `content/editorial/blog-ledger.md`: each article has a recorded thesis and overlap boundary, and new posts must stay distinct. Update the ledger with any new post.
-- **Projects** are defined in `lib/project.ts` (`Project` type in `lib/types.ts`), with long-form detail in `lib/project-details.ts`. The `layout` field picks the detail page component in `components/projects/ProjectDetailDispatch.tsx` (`product`, `developer-ref`, `editorial`, `terminal`, `utility-product`).
+- **Projects** are listed in `lib/project.ts` (`Project` type in `lib/types.ts`; `group` places it on the index: flagship, building, suite, earlier). Every project has its own hand-designed page in `components/projects/pages/<Name>.tsx`, registered by slug in `pages/registry.ts`; there is no shared template. Pages compose small parts from `components/projects/kit.tsx` (server) and `frames.tsx` (client-safe: Window, Phone, marker, Badge), and animated product scenes from `components/projects/scenes/` (driven by `useScene`, which jumps to the finished state under reduced motion). Old slugs that moved are redirected via `movedSlugs` in `lib/project.ts`.
 - **Home case studies:** `lib/case-studies.ts`. **Work:** `lib/work.ts`. **Tech/gadgets:** `lib/tech.ts`. **Bookshelf:** `lib/bookshelf.ts`. **Talks:** inline in `app/talks/page.tsx`.
 - `app/blog/[slug]` and `app/project/[slug]` are statically generated via `generateStaticParams`.
 
