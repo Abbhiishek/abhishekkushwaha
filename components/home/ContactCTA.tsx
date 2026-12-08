@@ -44,7 +44,8 @@ export default function ContactCTA() {
               </span>
             </h2>
             <p className="max-w-sm text-balance text-zinc-700 dark:text-zinc-300">
-              I&apos;m open to senior AI and product engineering roles.
+              I&apos;m always happy to talk shop, trade notes or help you ship
+              it.
             </p>
           </div>
         </BuildReveal>

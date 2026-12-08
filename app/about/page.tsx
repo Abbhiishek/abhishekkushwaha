@@ -1,266 +1,317 @@
-import { AnimatedPage } from "@/components/AnimatedList"
-import { FadeInView, StaggerContainer, StaggerItem } from "@/components/ui/motion"
-import { pageSocialMetadata } from "@/lib/og-metadata"
-import { profileImagePath } from "@/lib/site"
-import { SectionHeading } from "@/components/ui/section-heading"
-import { cn } from "@/utils/cn"
-import { ArrowUpRight, Mail } from "lucide-react"
-import { Metadata } from "next"
-import Image from "next/image"
-import Link from "next/link"
+import { AnimatedPage } from '@/components/AnimatedList';
+import ContactCTA from '@/components/home/ContactCTA';
+import { BuildInView, BuildReveal } from '@/components/ui/blueprint';
+import { SectionHeading } from '@/components/ui/section-heading';
+import { getBlogPostBySlug } from '@/lib/blogs';
+import { getBooksByStatus } from '@/lib/bookshelf';
+import { pageSocialMetadata } from '@/lib/og-metadata';
+import { profileImagePath } from '@/lib/site';
+import { cn } from '@/utils/cn';
+import { adlam_display } from '@/utils/font';
+import {
+  ArrowUpRight,
+  BrainCircuit,
+  Briefcase,
+  Hammer,
+  ShieldCheck,
+  type LucideIcon,
+} from 'lucide-react';
+import { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+
+const description =
+  'Abhishek Kushwaha, AI product engineer in Kolkata and former co-founder and CTO of HyrecruitAI. How I got here and how I work.';
 
 export const metadata: Metadata = {
-    title: "About",
-    description: "Abhishek Kushwaha — AI product engineer building real-time intelligent systems. Writing, talks, community, and the work behind it.",
-    keywords: "about, abhishek kushwaha, ai product engineer, llm evaluation, voice agents, webrtc, multi-tenant saas",
-    ...pageSocialMetadata({
-        page: "about",
-        title: "About",
-        description: "Abhishek Kushwaha - AI product engineer building real-time intelligent systems.",
-    }),
-}
+  title: 'About',
+  description,
+  keywords:
+    'about, abhishek kushwaha, ai product engineer, hyrecruitai, spreetail, kolkata, voice agents, llm evaluation',
+  ...pageSocialMetadata({ title: 'About', description }),
+};
 
-const today = [
-    {
-        label: "Shipping into",
-        value: "Voice + LLM evals",
-        note: "Sub-second voice turn-taking, multi-pass rubric scoring, guardrails between every LLM call and the candidate.",
-    },
-    {
-        label: "Writing at",
-        value: "/blog",
-        note: "Posts on the unglamorous parts of shipping AI — guardrails, embeddings, semantic caches, prompt versioning.",
-        href: "/blog",
-    },
-]
+/** One sentence each; the marked part is what matters. */
+const now: { lead: string; mark: string; icon: LucideIcon; tail: string }[] = [
+  { lead: "I'm an", mark: 'SDE 2 at Spreetail', icon: Briefcase, tail: '.' },
+  {
+    lead: "I'm building",
+    mark: 'my own products',
+    icon: Hammer,
+    tail: ', like VaaniFlow and Nuvyam.',
+  },
+];
 
-const community = [
-    {
-        role: "GDSC Lead",
-        org: "Google Developer Student Club, JIS University",
-        period: "2022 – 2023",
-        impact: "Built and led a 400+ developer community on campus. Workshops, hackathons, the whole stack.",
-    },
-    {
-        role: "GitHub Campus Expert",
-        org: "GitHub Education",
-        period: "2022 – present",
-        impact: "Mentored students into shipping their first OSS PRs.",
-    },
-    {
-        role: "Technical writer",
-        org: "Scaler Academy",
-        period: "2022 – 2023",
-        impact: "Wrote Python tutorials that helped people cross the beginner-to-intermediate line.",
-    },
-]
+// A real sequence, so it reads as a path. Community work is part of the story.
+const path = [
+  {
+    when: 'School',
+    title: 'The first real program',
+    body: 'Class 10. I got hooked on code that talks back to people and never got unhooked.',
+  },
+  {
+    when: '2022',
+    title: 'Teaching Python at Scaler',
+    body: 'Tutorials for people moving past the basics. Explaining things made me understand them.',
+  },
+  {
+    when: '2022 to 2023',
+    title: 'Leading GDSC at JIS University',
+    body: 'A 400+ developer community: workshops, hackathons and first open-source pull requests.',
+  },
+  {
+    when: '2024',
+    title: 'Co-founding HyrecruitAI as CTO',
+    body: 'An AI interviewer: voice agents, LLM evaluation and search, running real interviews.',
+  },
+];
 
-const offEditor = [
-    { label: "Cinema", body: "Anything Villeneuve. Anything that earns a second watch." },
-    { label: "Books", body: "Re-reading The Three-Body Problem. Sci-fi that holds up the second time gets a third." },
-    { label: "Cricket", body: "Watching > playing. Always wanted to play more." },
-    { label: "Games", body: "Long single-player stories I can't skim — Plague Tale, Death Stranding." },
-]
+// Opinions, each backed by the write-up that shows it in practice.
+const principles = [
+  {
+    title: 'Measure before you prompt.',
+    body: 'I build the eval set before tuning anything, so every change gets a score instead of a feeling.',
+    slug: 'llm-evaluation-engine',
+  },
+  {
+    title: 'Latency is a feature.',
+    body: 'In a voice call, a one-second pause reads as a broken product. I budget milliseconds like money.',
+    slug: 'voice-agent-ai-interviews',
+  },
+  {
+    title: 'Write it down.',
+    body: 'Teaching 400 students taught me to explain as I build. Every system I ship comes with its notes.',
+    slug: 'semantic-caching-llm-responses',
+  },
+];
 
-const photos = [
-    { src: "/about1.jpg", caption: "Cloud Community Days · Kolkata · 2023", className: "md:col-span-2 md:row-span-2" },
-    { src: "/about3.jpg", caption: "GDSC Graduation Ceremony · Bangalore · 2023", className: "md:col-span-1" },
-    { src: "/about4.jpg", caption: "Hosting a Cloud Computing workshop · JIS University", className: "md:col-span-1" },
-    { src: "/about5.jpg", caption: "Somewhere in Kolkata · 2022", className: "md:col-span-1" },
-    { src: "/about6.jpg", caption: "With the senior I learned the most from", className: "md:col-span-1" },
-]
+const marker =
+  'inline-flex -rotate-1 items-baseline rounded-[0.35em] bg-marker/50 px-[0.28em] pb-[0.1em] pt-[0.06em] leading-none text-marker-ink dark:bg-marker/15 dark:text-marker';
 
 export default function About() {
-    return (
-        <AnimatedPage className="w-full min-h-screen h-full p-4 lg:p-8 flex flex-col items-center text-center relative">
-            <section className="flex flex-col items-center text-center w-full mt-16 lg:mt-0 gap-16 lg:gap-20 mb-20">
-                {/* Hero band */}
-                <header className="flex flex-col items-center text-center gap-10 w-full">
-                    <div className="mx-auto max-w-2xl flex flex-col items-center text-center gap-5">
-                        <FadeInView>
-                            <SectionHeading
-                                as="h1"
-                                title="Abhishek Kushwaha"
-                                intro="AI product engineer. I build voice agents, LLM evaluation pipelines, real-time video, semantic caches, and the multi-tenant SaaS infrastructure that makes them run."
-                            />
-                        </FadeInView>
-                        <FadeInView>
-                            <p className="mx-auto max-w-2xl text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                                I work at the interface where the model, the product, and the infrastructure all decide outcomes together. Latency budgets in the morning, rubric design at noon, billing edge cases in the afternoon. That&apos;s the part I enjoy most.
-                            </p>
-                        </FadeInView>
-                    </div>
-                    <FadeInView className="mx-auto w-full max-w-sm">
-                        <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden ring-1 ring-zinc-900/10 dark:ring-white/10 bg-zinc-100 dark:bg-zinc-900">
-                            <Image
-                                src={profileImagePath}
-                                alt="Abhishek Kushwaha"
-                                fill
-                                className="object-cover"
-                                priority
-                            />
-                            <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-white/85">
-                                <span>Kolkata, IN</span>
-                                <span className="inline-flex items-center gap-1.5">
-                                    <span className="h-1.5 w-1.5 rounded-full bg-brand-peach" />
-                                    Building
-                                </span>
-                            </div>
-                        </div>
-                    </FadeInView>
-                </header>
+  // Pulled from the bookshelf so "Books" never goes stale.
+  const reading = getBooksByStatus('reading')[0];
+  const offEditor = [
+    {
+      label: 'Books',
+      body: reading
+        ? `Reading ${reading.title}, the closest thing to other engineers' design docs.`
+        : 'Re-reading The Three-Body Problem. Good sci-fi gets a third read.',
+    },
+    {
+      label: 'Cinema',
+      body: 'Anything Villeneuve, and anything that earns a second watch.',
+    },
+    {
+      label: 'Cricket',
+      body: 'More watching than playing. I always mean to play more.',
+    },
+    {
+      label: 'Games',
+      body: "Long stories I can't skim, like Plague Tale and Death Stranding.",
+    },
+  ];
 
-                {/* Today band */}
-                <Band title="Right now">
-                    <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-3xl mx-auto justify-items-center">
-                        {today.map((t, i) => (
-                            <StaggerItem key={i} className="w-full">
-                                <article className="flex flex-col items-center text-center gap-2 p-5 rounded-xl ring-1 ring-zinc-900/10 dark:ring-white/10 h-full">
-                                    <span className="text-xs text-zinc-600 dark:text-zinc-400">
-                                        {t.label}
-                                    </span>
-                                    {t.href ? (
-                                        <Link
-                                            href={t.href}
-                                            target={t.href.startsWith("http") ? "_blank" : undefined}
-                                            rel={t.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                                            className="inline-flex items-center gap-1 text-xl font-semibold text-zinc-900 dark:text-zinc-100 hover:text-brand-ember dark:hover:text-brand-peach transition-colors w-fit"
-                                        >
-                                            {t.value}
-                                            <ArrowUpRight size={14} />
-                                        </Link>
-                                    ) : (
-                                        <span className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
-                                            {t.value}
-                                        </span>
-                                    )}
-                                    <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                                        {t.note}
-                                    </p>
-                                </article>
-                            </StaggerItem>
-                        ))}
-                    </StaggerContainer>
-                </Band>
+  return (
+    <AnimatedPage className="relative flex h-full min-h-screen w-full flex-col items-center p-4 text-center lg:p-8">
+      <div className="mb-20 mt-10 flex w-full flex-col items-center gap-28 lg:mt-0 lg:gap-36">
+        {/* Hero */}
+        <BuildInView className="flex min-h-[calc(80svh-5rem)] w-full flex-col items-center justify-center gap-8">
+          <BuildReveal start={0} radius={28}>
+            <div className="relative h-28 w-28 -rotate-3 overflow-hidden rounded-[28px] ring-4 ring-marker sm:h-32 sm:w-32">
+              <Image
+                src={profileImagePath}
+                alt="Abhishek Kushwaha"
+                fill
+                sizes="128px"
+                className="object-cover"
+                priority
+              />
+            </div>
+          </BuildReveal>
+          <BuildReveal start={0.15} radius={10}>
+            <h1
+              className={cn(
+                'flex flex-col items-center gap-[0.3em] text-[clamp(1.7rem,7vw,4rem)] leading-[1.1] tracking-tight text-zinc-900 dark:text-white',
+                adlam_display.className
+              )}
+            >
+              <span>Hi, I&apos;m Abhishek.</span>
+              <span className="whitespace-nowrap">
+                I make{' '}
+                <span className="inline-flex items-baseline">
+                  <Badge icon={BrainCircuit} />
+                  AI
+                </span>{' '}
+                <span className={marker}>
+                  <Badge icon={ShieldCheck} />
+                  dependable
+                </span>
+                .
+              </span>
+            </h1>
+          </BuildReveal>
+          <BuildReveal start={0.3} radius={6} className="max-w-md">
+            <p className="text-balance text-lg leading-relaxed text-zinc-800 dark:text-zinc-200">
+              An AI product engineer in Kolkata. I co-founded HyrecruitAI as its
+              CTO, and now I&apos;m an SDE 2 at Spreetail.
+            </p>
+          </BuildReveal>
+        </BuildInView>
 
-                {/* Long-form intro */}
-                <Band title="The longer version">
-                    <FadeInView className="mx-auto max-w-2xl">
-                        <div className="flex flex-col items-center text-center gap-5 text-base sm:text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                            <p>
-                                I started building software with Discord bots and Python tutorials, then found my way into web apps because I liked the idea of code that talks back to people. I wrote my first real program in class 10. I&apos;ve been chasing the same feeling since.
-                            </p>
-                            <p>
-                                The site exists because the work deserved a home outside of Notion docs and PR descriptions. The blog is the home for the unglamorous parts — guardrails, embeddings precision, voice latency budgets, prompt versioning, the production decisions nobody puts on conference slides.
-                            </p>
-                            <p>
-                                I code primarily in TypeScript and Python, dip into Go for systems work, and have been learning Rust. I prefer products that respect the user&apos;s time and infrastructure that respects the on-call engineer&apos;s sleep.
-                            </p>
-                        </div>
-                    </FadeInView>
-                </Band>
+        {/* Right now */}
+        <Band title="Right now">
+          <ul className="flex flex-col items-center gap-5 text-lg text-zinc-800 sm:text-2xl dark:text-zinc-200">
+            {now.map((n, i) => (
+              <li key={n.mark}>
+                <BuildReveal start={0.1 + i * 0.1} radius={8}>
+                  <p className="text-balance">
+                    {n.lead}{' '}
+                    {/* Punctuation stays glued to the pill so it never starts a line. */}
+                    <span className="whitespace-nowrap">
+                      <span className={marker}>
+                        <Badge icon={n.icon} />
+                        {n.mark}
+                      </span>
+                      {n.tail.charAt(0)}
+                    </span>
+                    {n.tail.slice(1)}
+                  </p>
+                </BuildReveal>
+              </li>
+            ))}
+          </ul>
+        </Band>
 
-                {/* Community */}
-                <Band title="Community">
-                    <p className="mx-auto max-w-2xl text-zinc-700 dark:text-zinc-300 mb-4 leading-relaxed">
-                        Before AI products, I ran developer communities and wrote tutorials. That work taught me how to document like I&apos;m teaching the next person — because at some point I will be.
+        {/* How I got here */}
+        <Band title="How I got here">
+          <ol className="flex flex-col items-center">
+            {path.map((stop, i) => (
+              <li key={stop.title} className="flex flex-col items-center">
+                {/* A dashed pen line joins each stop to the next. */}
+                {i > 0 && (
+                  <span
+                    aria-hidden
+                    className="my-3 h-10 border-l-2 border-dashed border-marker-ink/40 dark:border-marker/40"
+                  />
+                )}
+                <BuildReveal start={0.1 + i * 0.12} radius={8}>
+                  <div className="flex max-w-md flex-col items-center gap-2">
+                    <span className="font-hand text-2xl leading-none text-marker-ink dark:text-marker">
+                      {stop.when}
+                    </span>
+                    <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">
+                      {stop.title}
+                    </h3>
+                    <p className="text-balance text-zinc-700 dark:text-zinc-300">
+                      {stop.body}
                     </p>
-                    <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full justify-items-center">
-                        {community.map((c) => (
-                            <StaggerItem key={c.role} className="w-full">
-                                <article className="flex flex-col items-center text-center gap-2 p-5 rounded-xl ring-1 ring-zinc-900/10 dark:ring-white/10 h-full">
-                                    <span className="text-xs text-zinc-600 dark:text-zinc-400">
-                                        {c.period}
-                                    </span>
-                                    <h3 className="font-semibold text-zinc-900 dark:text-zinc-100">{c.role}</h3>
-                                    <p className="text-sm text-zinc-600 dark:text-zinc-400">{c.org}</p>
-                                    <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed mt-1">
-                                        {c.impact}
-                                    </p>
-                                </article>
-                            </StaggerItem>
-                        ))}
-                    </StaggerContainer>
-                </Band>
+                  </div>
+                </BuildReveal>
+              </li>
+            ))}
+          </ol>
+        </Band>
 
-                {/* Frames band */}
-                <Band title="Moments">
-                    <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 w-full justify-items-center">
-                        {photos.map((p, i) => (
-                            <StaggerItem key={p.src} className={cn("w-full", p.className)}>
-                                <figure
-                                    className={cn(
-                                        "group relative overflow-hidden rounded-xl ring-1 ring-zinc-900/10 dark:ring-white/10 bg-zinc-100 dark:bg-zinc-900",
-                                        i === 0 ? "aspect-[4/3] md:aspect-auto md:h-full md:min-h-[24rem]" : "aspect-[4/3]"
-                                    )}
-                                >
-                                    <Image
-                                        src={p.src}
-                                        alt={p.caption}
-                                        fill
-                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                                    />
-                                    <figcaption className="absolute bottom-2 left-2 right-2 text-center text-xs text-white/85 px-2 py-1 rounded bg-black/35">
-                                        {p.caption}
-                                    </figcaption>
-                                </figure>
-                            </StaggerItem>
-                        ))}
-                    </StaggerContainer>
-                </Band>
+        {/* How I work */}
+        <Band title="How I work">
+          <ul className="grid w-full max-w-5xl grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-3">
+            {principles.map((p, i) => {
+              const post = getBlogPostBySlug(p.slug);
+              return (
+                <li key={p.title}>
+                  <BuildReveal start={0.1 + i * 0.1} radius={8}>
+                    <div className="flex flex-col items-center gap-3">
+                      <h3
+                        className={cn(
+                          'text-balance text-2xl leading-tight tracking-tight text-zinc-900 dark:text-white',
+                          adlam_display.className
+                        )}
+                      >
+                        {p.title}
+                      </h3>
+                      <p className="max-w-xs text-balance text-zinc-700 dark:text-zinc-300">
+                        {p.body}
+                      </p>
+                      {post && (
+                        <Link
+                          href={`/blog/${p.slug}`}
+                          data-cuelume-hover="tick"
+                          className="group max-w-xs text-balance text-sm font-medium text-marker-ink underline-offset-4 hover:underline dark:text-marker"
+                        >
+                          {post.title}
+                          {/* Inline so it trails the last word, even when the title wraps. */}
+                          <ArrowUpRight
+                            aria-hidden
+                            size={14}
+                            className="ml-1 inline-block align-[-0.15em] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                          />
+                        </Link>
+                      )}
+                    </div>
+                  </BuildReveal>
+                </li>
+              );
+            })}
+          </ul>
+        </Band>
 
-                {/* Off-editor */}
-                <Band title="Off the editor">
-                    <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 w-full justify-items-center">
-                        {offEditor.map((o) => (
-                            <StaggerItem key={o.label} className="w-full">
-                                <article className="flex flex-col items-center text-center gap-1.5 p-5 rounded-xl ring-1 ring-zinc-900/10 dark:ring-white/10 h-full">
-                                    <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
-                                        {o.label}
-                                    </span>
-                                    <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                                        {o.body}
-                                    </p>
-                                </article>
-                            </StaggerItem>
-                        ))}
-                    </StaggerContainer>
-                </Band>
+        {/* Off the editor */}
+        <Band title="Off the editor">
+          <ul className="grid max-w-3xl grid-cols-1 gap-x-12 gap-y-8 sm:grid-cols-2">
+            {offEditor.map((o, i) => (
+              <li key={o.label}>
+                <BuildReveal start={0.1 + i * 0.08} radius={8}>
+                  <div className="flex flex-col items-center gap-1.5">
+                    <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">
+                      {o.label}
+                    </h3>
+                    <p className="max-w-xs text-balance text-zinc-700 dark:text-zinc-300">
+                      {o.body}
+                    </p>
+                  </div>
+                </BuildReveal>
+              </li>
+            ))}
+          </ul>
+        </Band>
 
-                {/* Contact band */}
-                <FadeInView className="w-full">
-                    <section className="flex flex-col items-center text-center gap-4 w-full">
-                        <SectionHeading title="Open to senior AI / product engineering conversations and collaborations." />
-                        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                            <a
-                                href="mailto:abhishekkushwaha1479@gmail.com"
-                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-sm font-medium hover:bg-zinc-700 dark:hover:bg-white transition-colors"
-                            >
-                                <Mail size={15} />
-                                Email
-                            </a>
-                            <Link
-                                href="/links"
-                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md ring-1 ring-zinc-900/10 dark:ring-white/10 text-zinc-700 dark:text-zinc-300 text-sm font-medium hover:ring-zinc-900 dark:hover:ring-zinc-100 transition-colors"
-                            >
-                                All channels
-                                <ArrowUpRight size={14} />
-                            </Link>
-                        </div>
-                    </section>
-                </FadeInView>
-            </section>
-        </AnimatedPage>
-    )
+        <ContactCTA />
+      </div>
+    </AnimatedPage>
+  );
 }
 
-function Band({ title, children }: { title: string; children: React.ReactNode }) {
-    return (
-        <FadeInView className="w-full">
-            <section className="flex flex-col items-center text-center gap-6 w-full">
-                <SectionHeading title={title} />
-                {children}
-            </section>
-        </FadeInView>
-    )
+/** A titled section that builds itself in as it scrolls into view. */
+function Band({
+  title,
+  intro,
+  children,
+}: {
+  title: string;
+  intro?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <BuildInView className="w-full">
+      <section className="flex w-full flex-col items-center gap-10">
+        <BuildReveal start={0} radius={6}>
+          <SectionHeading title={title} intro={intro} />
+        </BuildReveal>
+        {children}
+      </section>
+    </BuildInView>
+  );
+}
+
+/** A small icon tile set inline with the text, like the hero badges on home. */
+function Badge({ icon: Icon }: { icon: LucideIcon }) {
+  return (
+    <span
+      aria-hidden
+      className="mr-[0.26em] inline-grid h-[0.9em] w-[0.9em] shrink-0 self-center place-items-center rounded-[0.26em] bg-marker-ink text-white dark:bg-marker dark:text-scene-dusk"
+    >
+      <Icon className="h-[0.58em] w-[0.58em]" strokeWidth={2.4} />
+    </span>
+  );
 }
