@@ -139,6 +139,15 @@ export async function GET(request: NextRequest) {
         {getSiteHost()}
       </div>
     </div>,
-    size
+    {
+      ...size,
+      // Each card's URL carries its own title, so a card never changes under
+      // its URL: let the CDN keep it. Crawlers like X's give up on slow
+      // images, and generating one takes a couple of seconds.
+      headers: {
+        'Cache-Control':
+          'public, max-age=86400, s-maxage=31536000, stale-while-revalidate=86400',
+      },
+    }
   );
 }
