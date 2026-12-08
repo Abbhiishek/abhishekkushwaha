@@ -99,7 +99,7 @@ export default function RootLayout({
           `relative overflow-hidden bg-scene-cloud text-zinc-900 dark:bg-scene-dusk dark:text-zinc-100 font-sans transition-colors duration-200`
         )}
       >
-        <ThemeProvider attribute="class">
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <SoundProvider>
             <SceneBackground />
             <NavbarLayout>{children}</NavbarLayout>
