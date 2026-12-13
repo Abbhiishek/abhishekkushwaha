@@ -40,7 +40,8 @@ export type GearId =
   | 'webcam'
   | 'camera'
   | 'dji-mic'
-  | 'krio-mic';
+  | 'krio-mic'
+  | 'octocat';
 
 export interface Gear {
   id: GearId;
@@ -74,18 +75,18 @@ export const gear: Gear[] = [
     id: 'keychron',
     name: 'Keychron K2 v2',
     spec: '75%, hot-swap',
-    why: 'The daily board. Every key I need, nothing I don’t.',
+    why: 'Off the desk for now. It hangs on the pegboard, ready to swap back in.',
   },
   {
     id: 'aula',
     name: 'Aula F75',
     spec: '75%, gasket-mounted',
-    why: 'Second board on rotation, for when I want a softer feel.',
+    why: 'The board on the desk right now, for its softer feel.',
   },
   {
     id: 'mouse',
-    name: 'Quantronix mouse',
-    spec: 'Wired',
+    name: 'Portronics mouse',
+    spec: 'Wireless',
     why: 'Plain, predictable, replaceable.',
   },
   {
@@ -98,7 +99,7 @@ export const gear: Gear[] = [
     id: 'camera',
     name: 'Sony ZV-E10 II',
     spec: 'APS-C mirrorless, 4K',
-    why: 'For talks, recorded demos and the occasional vlog.',
+    why: 'On an arm beside the monitor, for talks, recorded demos and the occasional vlog.',
   },
   {
     id: 'dji-mic',
@@ -111,6 +112,12 @@ export const gear: Gear[] = [
     name: 'Krio mic',
     spec: 'USB desk mic',
     why: 'Voiceovers and longer recordings.',
+  },
+  {
+    id: 'octocat',
+    name: 'Octocat plush',
+    spec: 'GitHub mascot, soft toy',
+    why: 'Sits under the monitor and watches every push.',
   },
 ];
 

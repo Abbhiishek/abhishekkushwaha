@@ -19,6 +19,7 @@ import {
 } from 'react';
 import {
   BUILD_ORDER,
+  DeskForeground,
   DeskSurface,
   LAYOUT,
   NOTES,
@@ -103,6 +104,17 @@ const PALETTE = [
   '[--krio:#3F3F46] dark:[--krio:#2E2E33]',
   '[--krio-grille:#5B5B63] dark:[--krio-grille:#45454C]',
   '[--krio-dot:#2A2A2F] dark:[--krio-dot:#1E1E22]',
+  '[--peg:#F1E9D8] dark:[--peg:#3C473E]',
+  '[--peg-edge:#E0D5BD] dark:[--peg-edge:#2C352E]',
+  '[--peg-hole:#C4B798] dark:[--peg-hole:#1F2621]',
+  '[--tape:#FBF8EF] dark:[--tape:#E4DEC9]',
+  '[--tape-ink:#2E4A2F] dark:[--tape-ink:#2E4A2F]',
+  '[--octo:#3B4048] dark:[--octo:#353A42]',
+  '[--octo-hi:#666D78] dark:[--octo-hi:#5A616C]',
+  '[--octo-lo:#202328] dark:[--octo-lo:#17191C]',
+  '[--face:#F6D2BA] dark:[--face:#DDB9A1]',
+  '[--face-hi:#FFEBDD] dark:[--face-hi:#EFD2BE]',
+  '[--face-lo:#DDA688] dark:[--face-lo:#B58870]',
 ].join(' ');
 
 const pct = (value: number, of: number) => `${(value / of) * 100}%`;
@@ -241,6 +253,8 @@ function DeskScene() {
             </div>
           );
         })}
+
+        <DeskForeground />
 
         <DeskBlueprint />
 
