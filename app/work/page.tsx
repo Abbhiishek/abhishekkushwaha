@@ -113,7 +113,7 @@ function NowChapter({ work }: { work: WorkExperience }) {
     <BuildInView quiet className="w-full">
       <section
         aria-labelledby="now"
-        className="flex w-full flex-col items-center gap-5"
+        className="scene-halo flex w-full max-w-2xl flex-col items-center gap-5"
       >
         <span className="font-hand text-2xl leading-none text-marker-ink dark:text-marker">
           now, since {work.duration.replace(' to now', '')}

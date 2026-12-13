@@ -62,7 +62,7 @@ export default function Blogs() {
             aria-labelledby="series"
             className="flex w-full flex-col items-center gap-10"
           >
-            <div className="flex max-w-xl flex-col items-center gap-3">
+            <div className="scene-halo flex max-w-xl flex-col items-center gap-3">
               <span className="font-hand text-2xl leading-none text-marker-ink dark:text-marker">
                 a series, best read in order
               </span>

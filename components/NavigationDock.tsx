@@ -150,7 +150,7 @@ function MobileDock({ path }: { path: string }) {
       <SoundHint
         visible={hintVisible && !moreOpen}
         side="down"
-        className="translate-x-[7.25rem]"
+        className="translate-x-[5.5rem]"
       />
       {moreOpen && (
         <motion.div

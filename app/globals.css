@@ -88,6 +88,8 @@
 }
 
 .blog-prose :where(h2):not(:where([class~="not-prose"] *)) {
+    /* Room above a section when the contents list jumps to it. */
+    scroll-margin-top: 1.5rem;
     position: relative;
     margin-top: 3rem;
     margin-bottom: 1rem;
@@ -179,4 +181,44 @@
 
 .blog-prose :where(hr):not(:where([class~="not-prose"] *)) {
     margin: 2.5rem 0;
+}
+
+/*
+ * A feathered patch of fog behind text that lands on the bright part of the
+ * painting before the reader has scrolled. SceneBackground fades it out
+ * (--scene-halo) as the page-wide haze fades in, so it never doubles up.
+ */
+.scene-halo {
+  position: relative;
+  isolation: isolate;
+}
+.scene-halo::before {
+  content: '';
+  position: absolute;
+  inset: -3rem -4rem;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--scene-halo, 1);
+  background: radial-gradient(
+    closest-side,
+    rgb(251 248 239 / 0.9),
+    rgb(251 248 239 / 0.82) 70%,
+    transparent
+  );
+}
+.dark .scene-halo::before {
+  background: radial-gradient(
+    closest-side,
+    rgb(20 34 26 / 0.82),
+    rgb(20 34 26 / 0.7) 70%,
+    transparent
+  );
+}
+
+/* Widget controls are compact for a mouse; on touch screens every one is a 44px target. */
+@media (pointer: coarse) {
+  .blog-widget button {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
 }

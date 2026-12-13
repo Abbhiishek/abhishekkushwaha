@@ -160,7 +160,7 @@ function EmailRow() {
           <a
             href={`mailto:${EMAIL}`}
             data-cuelume-hover="chime"
-            className="inline-flex items-center gap-2 rounded-full py-2 pl-3 pr-3 text-sm font-semibold outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-marker sm:pl-4 sm:pr-4 dark:hover:bg-zinc-900/10"
+            className="inline-flex items-center gap-2 rounded-full [@media(pointer:coarse)]:min-h-11 py-2 pl-3 pr-3 text-sm font-semibold outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-marker sm:pl-4 sm:pr-4 dark:hover:bg-zinc-900/10"
           >
             <Mail aria-hidden size={15} className="shrink-0" />
             <span className="text-[0.8rem] sm:text-sm">{EMAIL}</span>
@@ -170,7 +170,7 @@ function EmailRow() {
             onClick={copy}
             aria-label={copied ? 'Email address copied' : 'Copy email address'}
             data-cuelume-press="press"
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10 outline-none transition-colors hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-marker dark:bg-zinc-900/10 dark:hover:bg-zinc-900/20"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11 bg-white/10 outline-none transition-colors hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-marker dark:bg-zinc-900/10 dark:hover:bg-zinc-900/20"
           >
             {copied ? <Check size={15} /> : <Copy size={15} />}
           </button>

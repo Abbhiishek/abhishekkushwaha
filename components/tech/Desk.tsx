@@ -484,7 +484,7 @@ function MobilePicker({
 
   const chip = (pressed: boolean) =>
     cn(
-      'inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[13px] font-medium ring-1 transition-colors',
+      'inline-flex min-h-9 [@media(pointer:coarse)]:min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[13px] font-medium ring-1 transition-colors',
       pressed
         ? 'bg-marker text-marker-ink ring-marker-badge dark:bg-marker-ink/40 dark:text-marker dark:ring-marker-ink'
         : 'bg-white/70 text-zinc-700 ring-zinc-900/10 dark:bg-white/5 dark:text-zinc-300 dark:ring-white/10'

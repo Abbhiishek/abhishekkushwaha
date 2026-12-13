@@ -2,11 +2,13 @@
 
 import {
   motion,
+  useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useTransform,
 } from 'framer-motion';
 import { usePathname } from 'next/navigation';
+import { useEffect } from 'react';
 
 /**
  * The painted countryside behind every page.
@@ -38,6 +40,12 @@ export function SceneBackground() {
   // There are no content panels: once the reader is past the hero, a haze over
   // the painting is what keeps body text readable on top of it.
   const washOpacity = useTransform(scrollY, [120, 760], [0, 1]);
+  // Text halos (.scene-halo) cover the gap before the haze arrives, then leave.
+  const setHalo = (wash: number) =>
+    document.documentElement.style.setProperty('--scene-halo', String(1 - wash));
+  useMotionValueEvent(washOpacity, 'change', setHalo);
+  // A reload can start part-way down the page, before any scroll event.
+  useEffect(() => setHalo(washOpacity.get()), [washOpacity]);
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">

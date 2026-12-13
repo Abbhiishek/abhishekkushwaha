@@ -1,5 +1,6 @@
 import { KeepReading } from "@/components/blog/KeepReading"
 import { PostBody } from "@/components/blog/PostBody"
+import { PostContents, PostProgress, type PostHeading } from "@/components/blog/PostContents"
 import ContactCTA from "@/components/home/ContactCTA"
 import { display } from "@/components/projects/frames"
 import { BackLink } from "@/components/projects/kit"
@@ -37,6 +38,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
 }
 
+/** The post's sections, read from the ids showdown gives each h2. */
+function sectionsOf(html: string): PostHeading[] {
+    return [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => ({
+        id: m[1],
+        title: m[2]
+            .replace(/<[^>]+>/g, "")
+            .replace(/&quot;/g, '"')
+            .replace(/&#39;/g, "'")
+            .replace(/&lt;/g, "<")
+            .replace(/&gt;/g, ">")
+            .replace(/&amp;/g, "&")
+            .trim(),
+    }))
+}
+
 export default async function BlogPost({ params }: Props) {
     const { slug } = await params
     if (removedPostSlugs.has(slug)) permanentRedirect("/blog")
@@ -50,6 +66,8 @@ export default async function BlogPost({ params }: Props) {
         year: "numeric",
         timeZone: "UTC",
     })
+
+    const sections = sectionsOf(post.html)
 
     return (
         <AnimatedPage className="relative flex w-full flex-col items-center px-4 pb-20 pt-10 text-center lg:px-8 lg:pt-0">
@@ -84,8 +102,11 @@ export default async function BlogPost({ params }: Props) {
 
             {/* A paper sheet to read on: long text doesn't survive the painting. */}
             <article className="mt-6 w-full max-w-4xl rounded-[2rem] bg-scene-cloud/95 px-4 py-10 shadow-2xl shadow-black/10 ring-1 ring-black/5 backdrop-blur-sm sm:px-10 sm:py-14 max-sm:-mx-1 dark:bg-scene-dusk/95 dark:ring-white/10">
+                <PostContents headings={sections} />
                 <PostBody html={post.html} />
             </article>
+
+            <PostProgress headings={sections} />
 
             <div className="mt-28 flex w-full justify-center">
                 <KeepReading {...getRelatedBlogPosts(post.slug)} />

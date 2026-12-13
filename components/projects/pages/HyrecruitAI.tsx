@@ -125,7 +125,7 @@ export default function HyrecruitAIPage({ project }: { project: Project }) {
         </BuildReveal>
 
         {/* Proof first */}
-        <dl className="grid w-full max-w-5xl grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
+        <dl className="scene-halo grid w-full max-w-5xl grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
           {proof.map((p, i) => (
             <BuildReveal key={p.label} start={0.2 + i * 0.1} radius={10}>
               <div className="flex flex-col-reverse items-center gap-1">

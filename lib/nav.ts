@@ -1,5 +1,5 @@
 
-import { Briefcase, Code, Fire, Home, Pencil, User } from "@/components/ui/icons";
+import { Briefcase, Code, Fire, Home, Pencil, Sparkle, User } from "@/components/ui/icons";
 
 // Pages still being reworked: listed in development, hidden in production.
 export const DEV_ONLY = new Set<string>([]);
@@ -25,6 +25,11 @@ const allNavbarItems = [
         name: "Blogs",
         slug: "/blog",
         icon: Pencil,
+    },
+    {
+        name: "Skills",
+        slug: "/skills",
+        icon: Sparkle,
     },
     {
         name: "Tech",

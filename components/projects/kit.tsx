@@ -44,7 +44,7 @@ export function BackLink({
     <Link
       href={href}
       data-cuelume-hover="tick"
-      className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-700 transition-colors hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white"
+      className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-700 transition-colors [@media(pointer:coarse)]:min-h-11 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white"
     >
       <ArrowLeft aria-hidden size={14} />
       {label}
@@ -161,9 +161,12 @@ export function Band({
       <section
         className={cn('flex w-full flex-col items-center gap-12', className)}
       >
-        <InkIn>
-          <SectionHeading title={title} intro={intro} />
-        </InkIn>
+        {/* The halo sits outside InkIn, whose mask would clip it to a box. */}
+        <div className="scene-halo">
+          <InkIn>
+            <SectionHeading title={title} intro={intro} />
+          </InkIn>
+        </div>
         {children}
       </section>
     </BuildInView>

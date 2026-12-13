@@ -45,6 +45,11 @@ const path = [
     body: 'Class 10. I got hooked on code that talks back to people and never got unhooked.',
   },
   {
+    when: '2021',
+    title: 'Computer Science at JIS University',
+    body: "A bachelor's degree in Computer Science & Engineering in West Bengal, finished in 2025.",
+  },
+  {
     when: '2024',
     title: 'Co-founding HyrecruitAI as CTO',
     body: 'A hiring platform for companies: AI resume screening, voice and video interviews, and evaluation.',
@@ -266,9 +271,11 @@ function Band({
   return (
     <BuildInView quiet className="w-full">
       <section className="flex w-full flex-col items-center gap-10">
-        <InkIn>
-          <SectionHeading title={title} intro={intro} />
-        </InkIn>
+        <div className="scene-halo">
+          <InkIn>
+            <SectionHeading title={title} intro={intro} />
+          </InkIn>
+        </div>
         {children}
       </section>
     </BuildInView>

@@ -17,7 +17,9 @@ import {
   LaptopIcon,
   MoonIcon,
   MultipleCrossCancelIcon,
+  Package01Icon,
   PencilEditIcon,
+  SparkleAi01Icon,
   SunIcon,
   ThreeDotsMenuHorizontalIcon,
   TrophyIcon,
@@ -57,3 +59,5 @@ export const Trophy = make(TrophyIcon, 'Trophy');
 export const Mail = make(EnvelopeIcon, 'Mail');
 export const Copy = make(CopyIcon, 'Copy');
 export const Check = make(CheckTickCircleIcon, 'Check');
+export const Sparkle = make(SparkleAi01Icon, 'Sparkle');
+export const Package = make(Package01Icon, 'Package');

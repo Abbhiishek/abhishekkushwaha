@@ -114,7 +114,7 @@ export default function Craft() {
                   onClick={() => setActive(i)}
                   data-cuelume-hover="tick"
                   className={cn(
-                    'relative inline-flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-marker-ink/60 dark:focus-visible:ring-marker/70',
+                    'relative inline-flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:pl-2.5 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-marker-ink/60 dark:focus-visible:ring-marker/70',
                     selected
                       ? 'text-marker-ink dark:text-marker'
                       : 'text-zinc-700 ring-1 ring-zinc-900/10 hover:bg-marker/30 dark:text-zinc-300 dark:ring-white/10 dark:hover:bg-marker/10'

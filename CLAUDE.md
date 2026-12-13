@@ -35,6 +35,7 @@ The preview config in `.claude/launch.json` (`portfolio-dev`) runs `pnpm dev`.
 app/                 # App Router pages + app/api/og (dynamic OG images)
 components/
   home/              # Home sections: Hero, CaseStudies, SelectedWriting, CurrentFocus, ContactCTA, ...
+  skills/            # Terminal (copyable commands), parts (agent chips, Mono)
   projects/          # kit, frames, scenes/ (animated product UIs), pages/ (one file per project)
   blog/              # Blog CTA
   ui/                # Motion/visual primitives (bento-grid, wobble-card, noise, ...)
@@ -65,12 +66,13 @@ public/              # Static assets
 - **Interactive widgets in posts:** a paragraph that is exactly `{{widget:name}}` renders a client component registered in `components/blog/widgets/index.ts` (see `components/blog/PostBody.tsx`). Widgets live in `components/blog/widgets/<folder>/` and share `Frame.tsx`. The "Building Tiffin" series order is `lib/series.ts`. To write a new post, use the project skill `.claude/skills/interactive-blog/` (plan → scaffold widget slots → one agent per post → lead review checklist).
 - Removed posts redirect to `/blog` via `lib/removed-posts.ts`.
 - **Projects** are listed in `lib/project.ts` (`Project` type in `lib/types.ts`; `group` places it on the index: flagship, building, suite, earlier). Every project has its own hand-designed page in `components/projects/pages/<Name>.tsx`, registered by slug in `pages/registry.ts`; there is no shared template. Pages compose small parts from `components/projects/kit.tsx` (server) and `frames.tsx` (client-safe: Window, Phone, marker, Badge), and animated product scenes from `components/projects/scenes/` (driven by `useScene`, which jumps to the finished state under reduced motion). Old slugs that moved are redirected via `movedSlugs` in `lib/project.ts`.
+- **Skills** (`/skills`, `/skills/[slug]`): `lib/skills.ts` lists the agent skills and Claude Code mods from the `Abbhiishek/skills` GitHub repo. `slug` is the skill's folder name there (also its install name). Unlike projects, every skill page is generated from one template (`app/skills/[slug]/page.tsx`): add an entry (about, use/skip, what's inside, prompts, best practices) and the page, install commands and source links follow. Mods are listed on the index only and link to GitHub.
 - **Home case studies:** `lib/case-studies.ts`. **Work:** `lib/work.ts`. **Tech/gadgets:** `lib/tech.ts`. **Books** (the About page's "currently reading"): `lib/bookshelf.ts`.
-- `app/blog/[slug]` and `app/project/[slug]` are statically generated via `generateStaticParams`.
+- `app/blog/[slug]`, `app/project/[slug]` and `app/skills/[slug]` are statically generated via `generateStaticParams`.
 
 ## Pages
 
-`/` home · `/about` · `/project` + `/project/[slug]` · `/blog` + `/blog/[slug]` · `/work` · `/education` · `/tech` · `/api/og` (OG image route; use `lib/og-metadata.ts` helpers like `pageSocialMetadata` for page metadata).
+`/` home · `/about` · `/project` + `/project/[slug]` · `/blog` + `/blog/[slug]` · `/skills` + `/skills/[slug]` · `/work` · `/tech` · `/education` (redirects to `/about`) · `/api/og` (OG image route; use `lib/og-metadata.ts` helpers like `pageSocialMetadata` for page metadata).
 
 ## Code Conventions
 
@@ -78,6 +80,9 @@ public/              # Static assets
 - **Path alias:** `@/*` maps to the project root
 - **Styling:** Tailwind only (no CSS modules); dark mode via `dark:`
 - **React:** Server components by default; `"use client"` only where interactivity is needed
+- **Text on the painting:** content that can land on the bright lower part of the scene before the reader scrolls gets `scene-halo` (in `app/globals.css`): a feathered patch of fog that `SceneBackground` fades out as the page-wide haze fades in. Put it outside `InkIn`, whose mask clips it.
+- **Touch targets:** controls are 44px on touch screens via `[@media(pointer:coarse)]:min-h-11`; blog widget buttons get it from the `.blog-widget` rule in `globals.css`. Mouse sizes stay compact.
+- **Blog posts:** `components/blog/PostContents.tsx` builds the progress bar, the desktop section rail (1400px and up) and the folded contents list from each post's `h2` ids.
 - **Sound:** interactive elements get sounds automatically. Add `data-cuelume-silent` to opt a subtree out, `data-sound-density="dense"` for quieter hover sounds.
 - **Formatting:** Prettier — ES5 trailing commas, 2-space indent, single quotes, semicolons (older files use double quotes / no semicolons; don't reformat unrelated code)
 - **Commits:** Conventional commits per `commitlint.config.cjs` (lowercase type/scope, header ≤ 100 chars, no trailing period). Note: no Husky hooks are currently installed (`.husky/` only has the `_` folder), so lint/commitlint are not enforced automatically — run `pnpm lint` before committing.

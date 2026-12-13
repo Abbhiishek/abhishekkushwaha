@@ -46,8 +46,10 @@ export default function DevResumePage({ project }: { project: Project }) {
             </h1>
             <p className="max-w-md text-balance text-xl text-zinc-800 dark:text-zinc-200">
               A developer portfolio on{' '}
-              <span className={marker}>your own domain</span>, without
-              touching a layout.
+              <span className="whitespace-nowrap">
+                <span className={marker}>your own domain</span>,
+              </span>{' '}
+              without touching a layout.
             </p>
             <p className="max-w-md text-balance text-zinc-700 dark:text-zinc-300">
               {project.description}

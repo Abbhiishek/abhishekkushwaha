@@ -20,7 +20,7 @@ export function Frame({
   className?: string;
 }) {
   return (
-    <figure className="flex flex-col gap-3" data-sound-density="dense">
+    <figure className="blog-widget flex flex-col gap-3" data-sound-density="dense">
       <div
         className={cn(
           'overflow-hidden rounded-2xl bg-white text-zinc-900 shadow-xl shadow-black/10 ring-1 ring-black/10 dark:bg-[#0d1410] dark:text-zinc-100 dark:ring-white/10',
@@ -66,7 +66,8 @@ export function Control({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        'inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40',
+        // 44px on touch screens; the compact size stays for mouse pointers.
+        'inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 [@media(pointer:coarse)]:px-4',
         on
           ? 'bg-zinc-900 text-white dark:bg-scene-cloud dark:text-zinc-900'
           : 'text-zinc-700 ring-1 ring-zinc-900/15 hover:bg-zinc-100 dark:text-zinc-300 dark:ring-white/15 dark:hover:bg-white/10',
