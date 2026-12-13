@@ -2,6 +2,7 @@
 
 import { NavbarItems } from '@/lib/nav';
 import { cn } from '@/utils/cn';
+import SoundHint, { useSoundHint } from '@/components/SoundHint';
 import { useSound } from '@/components/SoundProvider';
 import type { SoundName } from 'cuelume';
 import {
@@ -47,6 +48,7 @@ function DesktopDock({ path }: { path: string }) {
   const { theme, setTheme } = useTheme();
   const { enabled: soundEnabled, toggleSound } = useSound();
   const [mounted, setMounted] = useState(false);
+  const hintVisible = useSoundHint();
 
   // eslint-disable-next-line react-hooks/set-state-in-effect -- hydration guard pattern
   useEffect(() => setMounted(true), []);
@@ -85,16 +87,24 @@ function DesktopDock({ path }: { path: string }) {
           {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
         </DockButton>
       )}
-      <DockButton
-        axis="y"
-        mouse={mouseY}
-        label={soundEnabled ? 'Mute sounds' : 'Enable sounds'}
-        active={false}
-        onClick={toggleSound}
-        silent
-      >
-        {soundEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
-      </DockButton>
+      <div className="relative grid place-items-center">
+        <DockButton
+          axis="y"
+          mouse={mouseY}
+          label={soundEnabled ? 'Mute sounds' : 'Enable sounds'}
+          active={false}
+          onClick={toggleSound}
+          silent
+          tooltip={!hintVisible}
+        >
+          {soundEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
+        </DockButton>
+        <SoundHint
+          visible={hintVisible}
+          side="left"
+          className="absolute left-full top-1/2 ml-3 -translate-y-2"
+        />
+      </div>
       <DockButton
         axis="y"
         mouse={mouseY}
@@ -117,6 +127,7 @@ function MobileDock({ path }: { path: string }) {
   const { enabled: soundEnabled, toggleSound } = useSound();
   const [mounted, setMounted] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const hintVisible = useSoundHint();
 
   // eslint-disable-next-line react-hooks/set-state-in-effect -- hydration guard pattern
   useEffect(() => setMounted(true), []);
@@ -135,6 +146,12 @@ function MobileDock({ path }: { path: string }) {
 
   return (
     <div className="pointer-events-auto flex w-full max-w-[25rem] flex-col items-center gap-2">
+      {/* nudged right so the arrow lands on More, where the sound toggle lives */}
+      <SoundHint
+        visible={hintVisible && !moreOpen}
+        side="down"
+        className="translate-x-[7.25rem]"
+      />
       {moreOpen && (
         <motion.div
           initial={{ opacity: 0, y: 10, scale: 0.98 }}
@@ -142,42 +159,51 @@ function MobileDock({ path }: { path: string }) {
           exit={{ opacity: 0, y: 10, scale: 0.98 }}
           className="grid w-full grid-cols-5 gap-1.5 rounded-3xl p-2 border border-white/60 bg-scene-cloud/55 backdrop-blur-xl shadow-[0_8px_30px_-12px_rgba(22,44,26,0.35)] dark:border-white/10 dark:bg-scene-dusk/55 dark:shadow-black/40"
         >
-          {secondaryItems.map((item) => {
-            const active = isRouteActive(path, item.slug);
-            return (
-              <button
-                key={item.slug}
-                aria-label={item.name}
-                onClick={() => {
-                  router.push(item.slug);
-                  setMoreOpen(false);
-                }}
-                className={cn(
-                  'flex h-10 items-center justify-center rounded-full transition-colors',
-                  active
-                    ? 'bg-marker text-marker-ink dark:bg-marker/20 dark:text-marker'
-                    : 'text-zinc-700 hover:bg-marker/45 hover:text-marker-ink dark:text-zinc-300 dark:hover:bg-marker/15 dark:hover:text-marker'
-                )}
-              >
-                <item.icon size={17} />
-              </button>
-            );
-          })}
-          <button
-            aria-label={soundEnabled ? 'Mute sounds' : 'Enable sounds'}
-            aria-pressed={soundEnabled}
-            data-cuelume-silent="true"
+          {secondaryItems.map((item) => (
+            <PanelButton
+              key={item.slug}
+              label={item.name}
+              active={isRouteActive(path, item.slug)}
+              onClick={() => {
+                router.push(item.slug);
+                setMoreOpen(false);
+              }}
+            >
+              <item.icon size={18} />
+            </PanelButton>
+          ))}
+          <PanelButton
+            label="Sound"
+            ariaLabel={soundEnabled ? 'Mute sounds' : 'Enable sounds'}
+            pressed={soundEnabled}
+            silent
             onClick={toggleSound}
-            className="flex h-10 items-center justify-center rounded-full transition-colors text-zinc-700 hover:bg-marker/45 hover:text-marker-ink dark:text-zinc-300 dark:hover:bg-marker/15 dark:hover:text-marker"
           >
-            {soundEnabled ? <Volume2 size={17} /> : <VolumeX size={17} />}
-          </button>
+            {soundEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}
+          </PanelButton>
+          <PanelButton
+            label="Theme"
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+          >
+            {mounted &&
+              (theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />)}
+          </PanelButton>
+          <PanelButton
+            label="Search"
+            ariaLabel="Command palette"
+            onClick={() => {
+              setMoreOpen(false);
+              query.toggle();
+            }}
+          >
+            <Command size={18} />
+          </PanelButton>
         </motion.div>
       )}
 
       <nav
         aria-label="Primary navigation"
-        className="flex w-full items-center justify-between gap-1 rounded-full p-1.5 border border-white/60 bg-scene-cloud/55 backdrop-blur-xl shadow-[0_8px_30px_-12px_rgba(22,44,26,0.35)] dark:border-white/10 dark:bg-scene-dusk/55 dark:shadow-black/40"
+        className="flex w-full items-center justify-between gap-1 rounded-[1.75rem] p-1.5 border border-white/60 bg-scene-cloud/55 backdrop-blur-xl shadow-[0_8px_30px_-12px_rgba(22,44,26,0.35)] dark:border-white/10 dark:bg-scene-dusk/55 dark:shadow-black/40"
       >
         {primaryItems.map((item) => (
           <DockButton
@@ -207,32 +233,6 @@ function MobileDock({ path }: { path: string }) {
         >
           {moreOpen ? <Close size={16} /> : <More size={17} />}
         </DockButton>
-
-        <span className="h-6 w-px shrink-0 bg-scene-moss/15 dark:bg-white/15" />
-
-        <DockButton
-          axis="x"
-          mouse={mouseX}
-          fluid
-          label="Theme"
-          active={false}
-          onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-          toggleCue="toggle"
-        >
-          {mounted &&
-            (theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />)}
-        </DockButton>
-        <DockButton
-          axis="x"
-          mouse={mouseX}
-          fluid
-          label="Command"
-          active={false}
-          onClick={query.toggle}
-          toggleCue="toggle"
-        >
-          <Command size={16} />
-        </DockButton>
       </nav>
     </div>
   );
@@ -248,11 +248,12 @@ function DockButton({
   toggleCue,
   silent = false,
   fluid = false,
+  tooltip = true,
   children,
 }: {
   axis: 'x' | 'y';
   mouse: MotionValue<number>;
-  /** Touch layout: share the bar width at a fixed 40px height, no magnification. */
+  /** Touch layout: share the bar width, icon over a visible label, no magnification. */
   fluid?: boolean;
   label: string;
   active: boolean;
@@ -260,6 +261,8 @@ function DockButton({
   hoverCue?: SoundName;
   toggleCue?: SoundName;
   silent?: boolean;
+  /** Hide the hover label, for when a note already sits beside the button. */
+  tooltip?: boolean;
   children: React.ReactNode;
 }) {
   const ref = useRef<HTMLButtonElement>(null);
@@ -301,8 +304,10 @@ function DockButton({
       data-cuelume-release={silent || toggleCue ? undefined : 'release'}
       style={fluid ? undefined : { width: size, height: size }}
       className={cn(
-        'group relative grid place-items-center rounded-full text-zinc-700 outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-marker-ink/60 dark:text-zinc-300 dark:focus-visible:ring-marker/70',
-        fluid ? 'h-10 min-w-0 flex-1' : 'shrink-0',
+        'group relative grid place-items-center text-zinc-700 outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-marker-ink/60 dark:text-zinc-300 dark:focus-visible:ring-marker/70',
+        fluid
+          ? 'h-[3.25rem] min-w-0 flex-1 content-center gap-1 rounded-[1.25rem]'
+          : 'shrink-0 rounded-full',
         active
           ? 'bg-marker text-marker-ink dark:bg-marker/20 dark:text-marker'
           : 'hover:bg-marker/45 hover:text-marker-ink dark:hover:bg-marker/15 dark:hover:text-marker'
@@ -314,7 +319,14 @@ function DockButton({
       >
         {children}
       </motion.span>
+      {/* On touch there is no hover, so the name is always shown. */}
+      {fluid && (
+        <span aria-hidden className="text-[11px] font-medium leading-none">
+          {label}
+        </span>
+      )}
       <span
+        hidden={!tooltip || fluid}
         className={cn(
           'pointer-events-none absolute z-50 whitespace-nowrap rounded-full bg-marker px-2.5 py-1 text-xs font-medium text-marker-ink opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100',
           axis === 'x'
@@ -325,5 +337,45 @@ function DockButton({
         {label}
       </span>
     </motion.button>
+  );
+}
+
+/** A labelled button in the mobile "More" panel. */
+function PanelButton({
+  label,
+  ariaLabel,
+  active = false,
+  pressed,
+  silent = false,
+  onClick,
+  children,
+}: {
+  label: string;
+  ariaLabel?: string;
+  active?: boolean;
+  pressed?: boolean;
+  silent?: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={ariaLabel ?? label}
+      aria-pressed={pressed}
+      data-cuelume-silent={silent ? 'true' : undefined}
+      onClick={onClick}
+      className={cn(
+        'flex h-14 flex-col items-center justify-center gap-1 rounded-2xl outline-none transition-colors focus-visible:ring-2 focus-visible:ring-marker-ink/60 dark:focus-visible:ring-marker/70',
+        active
+          ? 'bg-marker text-marker-ink dark:bg-marker/20 dark:text-marker'
+          : 'text-zinc-700 hover:bg-marker/45 hover:text-marker-ink dark:text-zinc-300 dark:hover:bg-marker/15 dark:hover:text-marker'
+      )}
+    >
+      <span className="grid h-[18px] place-items-center">{children}</span>
+      <span aria-hidden className="text-[11px] font-medium leading-none">
+        {label}
+      </span>
+    </button>
   );
 }

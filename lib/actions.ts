@@ -1,11 +1,5 @@
-import {
-    FiBookmark,
-    FiCode,
-    FiCpu,
-    FiHome,
-    FiUser,
-    FiBriefcase
-} from "react-icons/fi";
+import { createElement } from "react";
+import { Briefcase, Code, Fire, Home, Pencil, Sparkle, User } from "@/components/ui/icons";
 import { DEV_ONLY } from "./nav";
 
 const isDev = process.env.NODE_ENV === "development";
@@ -17,8 +11,8 @@ const allActions = [
         shortcut: ["h"],
         keywords: "home",
         perform: () => (window.location.pathname = "/"),
-        section: "Navigation",
-        icon: FiHome({ size: "1rem" }),
+        section: "Pages",
+        icon: createElement(Home, { size: 16 }),
     },
     {
         id: "about",
@@ -26,8 +20,8 @@ const allActions = [
         shortcut: ["a"],
         keywords: "about",
         perform: () => (window.location.pathname = "/about"),
-        section: "Navigation",
-        icon: FiUser({ size: "1rem" }),
+        section: "Pages",
+        icon: createElement(User, { size: 16 }),
     },
     {
         id: "projects",
@@ -35,8 +29,8 @@ const allActions = [
         shortcut: ["p"],
         keywords: "projects",
         perform: () => (window.location.pathname = "/project"),
-        section: "Navigation",
-        icon: FiCode({ size: "1rem" }),
+        section: "Pages",
+        icon: createElement(Code, { size: 16 }),
     },
     {
         id: "blog",
@@ -44,8 +38,17 @@ const allActions = [
         shortcut: ["b"],
         keywords: "writing words article blog",
         perform: () => (window.location.pathname = "/blog"),
-        section: "Navigation",
-        icon: FiBookmark({ size: "1rem" }),
+        section: "Pages",
+        icon: createElement(Pencil, { size: 16 }),
+    },
+    {
+        id: "skills",
+        name: "Skills",
+        shortcut: ["s"],
+        keywords: "skills agent claude code codex mods plugins install",
+        perform: () => (window.location.pathname = "/skills"),
+        section: "Pages",
+        icon: createElement(Sparkle, { size: 16 }),
     },
     {
         id: "tech",
@@ -53,8 +56,8 @@ const allActions = [
         shortcut: ["t"],
         keywords: "tech stack tools gadgets ai llm vector databases",
         perform: () => (window.location.pathname = "/tech"),
-        section: "Navigation",
-        icon: FiCpu({ size: "1rem" }),
+        section: "Pages",
+        icon: createElement(Fire, { size: 16 }),
     },
     {
         id: "work",
@@ -62,10 +65,11 @@ const allActions = [
         shortcut: ["w"],
         keywords: "work experience hyrecruitai ai product engineering",
         perform: () => (window.location.pathname = "/work"),
-        section: "Navigation",
-        icon: FiBriefcase({ size: "1rem" }),
+        section: "Pages",
+        icon: createElement(Briefcase, { size: 16 }),
     },
 ];
 
+// Icons match the dock (lib/nav.ts).
 // Same rule as the dock: unfinished pages only show in development.
 export const actions = allActions.filter((a) => isDev || !DEV_ONLY.has(`/${a.id}`));

@@ -12,6 +12,9 @@ import {
   useState,
 } from 'react';
 
+// Sound is off on every fresh visit and only comes on when the visitor asks
+// for it (see SoundHint). The choice lasts for the tab, so full page loads
+// inside one visit (the command palette does those) do not mute it again.
 const soundPreferenceKey = 'portfolio-sound-enabled';
 const interactiveSelector = [
   'a[href]',
@@ -81,15 +84,15 @@ function decorateInteractiveTree(root: ParentNode) {
 export function SoundProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const previousPathname = useRef(pathname);
-  const [enabled, setSoundEnabled] = useState(true);
+  const [enabled, setSoundEnabled] = useState(false);
 
   useEffect(() => {
-    const storedPreference = window.localStorage.getItem(soundPreferenceKey);
-    const initialEnabled = storedPreference !== 'false';
+    const initialEnabled =
+      window.sessionStorage.getItem(soundPreferenceKey) === 'true';
 
     setEnabled(initialEnabled);
-    if (!initialEnabled) {
-      window.queueMicrotask(() => setSoundEnabled(false));
+    if (initialEnabled) {
+      window.queueMicrotask(() => setSoundEnabled(true));
     }
     decorateInteractiveTree(document);
     bind();
@@ -159,7 +162,7 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
         play('bloom');
       }
 
-      window.localStorage.setItem(soundPreferenceKey, String(nextEnabled));
+      window.sessionStorage.setItem(soundPreferenceKey, String(nextEnabled));
       return nextEnabled;
     });
   }, []);
